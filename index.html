@@ -1,0 +1,2536 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Walter Aggor – Computer Science student and developer</title>
+<meta name="description" content="Walter Aggor, second-year Computer Science student at the University of Hertfordshire, learning backend software. Projects with working demos, and an open placement year for 2027–28.">
+<link rel="canonical" href="https://walteraggor.github.io/portfolio/">
+<meta property="og:type" content="website"><meta property="og:title" content="Walter Aggor – Computer Science student and developer">
+<meta property="og:description" content="Projects with working demos, and an open placement year for 2027–28.">
+<meta property="og:url" content="https://walteraggor.github.io/portfolio/"><meta property="og:image" content="https://walteraggor.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+</head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&display=swap">
+<style>
+/* Layout: a degree wall planner. The name spans the page, then one strip of four
+   academic years that can be dragged through month by month. Below it, quiet
+   left-aligned text in a label-and-content grid, with each project's working demo
+   in an ink-outlined box. Yellow highlighter marks the open year and whatever the
+   reader is pointing at. */
+:root {
+  --paper: #F4F7F8;   /* cool planner paper */
+  --ink: #12203A;   /* navy ballpoint */
+  --ink-soft: #4A5870;
+  --rule: #C7D1DC;
+  --tint: #E4EAF0;   /* a year still to come, and quiet panels */
+  --block: #12203A;   /* a finished year, and the terminal */
+  --on-block: #F4F7F8;
+  --mark: #FFD92E;   /* highlighter: the open year, and whatever the reader points at */
+  --mark-pale: #FFF1B0;
+  --on-mark: #12203A;
+  --focus: #12203A;
+  --good: #0A6640;   /* a correct answer */
+  --bad: #AE2218;   /* an error */
+  --code-key: #3538B8;
+  --code-str: #0A5F52;
+  --code-num: #8F4400;
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --size-small: 0.875rem;
+  --size-body: 1.0625rem;
+  --size-lead: clamp(1.1875rem, 0.95rem + 0.9vw, 1.3125rem);
+  --size-h2: 1.75rem;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --wide: 68rem;
+  --measure: 34rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1A2E;
+    --ink: #E8EDF4;
+    --ink-soft: #9FACBF;
+    --rule: #2B3B57;
+    --tint: #18263F;
+    --block: #2F4268;
+    --on-block: #EEF2F7;
+    --mark: #FFD92E;
+    --mark-pale: #C4A51F;
+    --on-mark: #12203A;
+    --focus: #FFD92E;
+    --good: #6FDB9B;
+    --bad: #FF9C91;
+    --code-key: #AAB4FF;
+    --code-str: #7ADCC6;
+    --code-num: #FFB870;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F1A2E;
+  --ink: #E8EDF4;
+  --ink-soft: #9FACBF;
+  --rule: #2B3B57;
+  --tint: #18263F;
+  --block: #2F4268;
+  --on-block: #EEF2F7;
+  --mark: #FFD92E;
+  --mark-pale: #C4A51F;
+  --on-mark: #12203A;
+  --focus: #FFD92E;
+  --good: #6FDB9B;
+  --bad: #FF9C91;
+  --code-key: #AAB4FF;
+  --code-str: #7ADCC6;
+  --code-num: #FFB870;
+  color-scheme: dark;
+}
+/* The page's own switch sits on body, so it wins over both of the above. */
+body[data-mode="light"] {
+  --paper: #F4F7F8;
+  --ink: #12203A;
+  --ink-soft: #4A5870;
+  --rule: #C7D1DC;
+  --tint: #E4EAF0;
+  --block: #12203A;
+  --on-block: #F4F7F8;
+  --mark: #FFD92E;
+  --mark-pale: #FFF1B0;
+  --on-mark: #12203A;
+  --focus: #12203A;
+  --good: #0A6640;
+  --bad: #AE2218;
+  --code-key: #3538B8;
+  --code-str: #0A5F52;
+  --code-num: #8F4400;
+  color-scheme: light;
+}
+body[data-mode="dark"] {
+  --paper: #0F1A2E;
+  --ink: #E8EDF4;
+  --ink-soft: #9FACBF;
+  --rule: #2B3B57;
+  --tint: #18263F;
+  --block: #2F4268;
+  --on-block: #EEF2F7;
+  --mark: #FFD92E;
+  --mark-pale: #C4A51F;
+  --on-mark: #12203A;
+  --focus: #FFD92E;
+  --good: #6FDB9B;
+  --bad: #FF9C91;
+  --code-key: #AAB4FF;
+  --code-str: #7ADCC6;
+  --code-num: #FFB870;
+  color-scheme: dark;
+}
+
+/* Arial scaled to the display face's width, so the name holds one line while the web font loads. */
+@font-face {
+  font-family: "Name Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  size-adjust: 65%;
+}
+@property --x { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--size-body);
+  line-height: 1.55;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+code { font-family: var(--font-mono); font-size: 0.92em; }
+button, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+}
+a:active { background: var(--mark); color: var(--on-mark); text-decoration-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--mark); color: var(--on-mark); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.wrap { max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
+.page { padding-block: 0 3rem; }
+
+/* ---------- top bar ---------- */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+}
+.bar.is-stuck { border-bottom-color: var(--rule); }
+.bar__inner { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; }
+.bar__nav {
+  display: flex;
+  flex: 1;
+  gap: 0.125rem;
+  min-width: 0;
+  margin-inline-start: -0.5rem;
+  padding-block: 0.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: var(--size-small);
+}
+.bar__nav::-webkit-scrollbar { display: none; }
+.bar__nav a { padding: 0.35rem 0.5rem; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+.bar__nav a:focus-visible { outline-offset: 0; }
+.bar__nav a[aria-current] { background: var(--mark); color: var(--on-mark); }
+.theme { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; }
+.theme__icon {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+@media (max-width: 30rem) {
+  /* on a phone the switch is the icon alone; its words stay available to screen readers */
+  .theme { padding-inline: 0.55rem; }
+  .theme__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar__nav { margin-inline-start: -0.375rem; }
+  .bar__nav a { padding-inline: 0.375rem; }
+}
+@media (max-width: 24rem) {
+  .bar__nav { font-size: 0.8125rem; }
+}
+
+/* ---------- buttons, chips, fields ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button--solid { background: var(--ink); color: var(--paper); }
+.button--small { min-height: 2.25rem; padding: 0.25rem 0.8rem; font-size: var(--size-small); }
+.button:not(:disabled):active { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+.button:disabled { opacity: 0.55; cursor: default; background: transparent; border-color: var(--ink); color: var(--ink); }
+.button--solid:disabled { background: var(--ink); color: var(--paper); }
+#copy-email { min-width: 8.25rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip:not(:disabled):active { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip:disabled { opacity: 0.5; cursor: default; background: transparent; border-color: var(--ink); color: var(--ink); }
+
+.field { display: grid; gap: 0.3rem; min-width: 0; }
+.field > label { font-size: var(--size-small); font-weight: 600; }
+.field__hint { font-size: 0.8125rem; color: var(--ink-soft); }
+.field--inline { max-width: 26rem; }
+.field__error { font-size: var(--size-small); font-weight: 600; color: var(--bad); }
+.input, .select, .editor {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.editor {
+  min-height: 9.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding-block: clamp(0.75rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+}
+.name {
+  position: relative;
+  isolation: isolate;
+  font-family: "Bricolage Grotesque", "Name Fallback", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.015em;
+  line-height: 0.86;
+  /* Pin the optical size so the width is the same at every font size: "Walter Aggor"
+     then sets 4.09em wide, and the sizes below run it across the full strip. */
+  font-variation-settings: "opsz" 96;
+  font-size: calc((min(var(--wide), 100vw) - 2 * var(--gutter)) / 4.35);
+  font-size: calc(100cqi / 4.12);
+  --band-top: 30%;
+  --band-bottom: 12%;
+  touch-action: pan-y;
+}
+/* The highlighter stroke: a band that runs from the left edge to wherever the pointer is. */
+.name::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: var(--band-top);
+  bottom: var(--band-bottom);
+  width: calc(var(--x) * 1%);
+  background: var(--mark);
+}
+/* The same letters again in highlighter ink, shown only where the stroke is, so the name stays readable on yellow in the dark theme. */
+.name::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--on-mark);
+  clip-path: inset(var(--band-top) calc(100% - var(--x) * 1%) var(--band-bottom) 0);
+  pointer-events: none;
+}
+.name.is-leaving { transition: --x 0.45s ease; }
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+}
+.lead { font-size: var(--size-lead); line-height: 1.42; max-width: var(--measure); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+/* ---------- the planner strip ---------- */
+.plan { display: grid; gap: 1rem; padding-top: clamp(0.25rem, 1.5vw, 1rem); }
+.scrub { padding-bottom: 0.5rem; }
+.years {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.25rem, 0.8vw, 0.5rem);
+  touch-action: pan-y;
+}
+.years.is-scrubbing { user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.year { display: grid; grid-template-rows: auto 1fr; gap: 0.375rem; min-width: 0; }
+
+/* twelve months per academic year, September first; the space above the ticks holds the date pin */
+.year__ruler {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  height: 1.75rem;
+}
+.scrub.is-live .year__ruler { cursor: ew-resize; }
+.year__ruler i {
+  height: 0.5rem;
+  border-left: 1px solid var(--rule);
+  padding-left: 0.2rem;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-style: normal;
+  font-size: 0;
+  line-height: 1;
+}
+.year__ruler i:first-child { border-left-color: var(--ink); }
+.year__ruler i.has-event { box-shadow: inset 0 -3px 0 var(--ink); }
+
+.pin {
+  position: absolute;
+  left: calc(var(--at, 0.1) * 100%);
+  top: 0;
+  bottom: -0.375rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.pin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-left: -0.3125rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.pin__label {
+  position: absolute;
+  top: -0.05rem;
+  left: 0.6rem;
+  padding-inline: 0.15rem;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pin--late .pin__label { left: auto; right: 0.6rem; }
+.scrub.has-focus .pin__label { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.year__block {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(6.75rem, 15vw, 9.5rem);
+  margin: 0;
+  padding: clamp(0.375rem, 1.6vw, 1rem);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.year__dates { font-size: clamp(0.75rem, 3.3vw, 0.875rem); font-variant-numeric: tabular-nums; }
+.year__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-size: clamp(0.8125rem, 3.9vw, 1.875rem);
+  line-height: 1.02;
+  overflow-wrap: break-word;
+}
+.year__state { font-size: clamp(0.75rem, 3.3vw, 0.875rem); font-weight: 700; }
+
+.year__block--done { background: var(--block); color: var(--on-block); }
+.year__block--now { border-color: var(--ink); }
+.year__block--open {
+  background: linear-gradient(var(--mark), var(--mark)) left / 100% 100% no-repeat var(--mark-pale);
+  background-origin: border-box;   /* so the highlight also covers the 2px border area */
+  color: var(--on-mark);
+}
+.year__block--next { background: var(--tint); color: var(--ink-soft); }
+/* the year the pin is in gets a pointer down to the readout */
+.year__block[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.25rem);
+  width: 0.9rem;
+  height: 0.45rem;
+  margin-left: -0.45rem;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.readout {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.readout__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; min-height: 2.25rem; }
+.readout__when { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: 1.375rem; line-height: 1.15; }
+.readout__rel { margin-left: 0.4rem; font-family: var(--font-text); font-stretch: 100%; font-weight: 400; font-size: var(--size-small); color: var(--ink-soft); }
+.readout__what { max-width: 44rem; }
+.readout__hint { font-size: var(--size-small); color: var(--ink-soft); }
+.plan__note { max-width: var(--measure); }
+
+@media (min-width: 40rem) {
+  .year__block { grid-template: "dates state" auto "name name" 1fr / 1fr auto; }
+  .year__dates { grid-area: dates; }
+  .year__state { grid-area: state; }
+  .year__name { grid-area: name; align-self: end; }
+}
+@media (min-width: 48rem) {
+  .year__ruler i { height: 0.9rem; font-size: 0.6875rem; }
+}
+
+/* ---------- sections ---------- */
+.section {
+  display: grid;
+  gap: 1.25rem 2rem;
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 3.75rem;
+}
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: var(--size-h2);
+  line-height: 1.1;
+}
+.section__body { display: grid; gap: 1.5rem; min-width: 0; }
+@media (min-width: 52rem) {
+  .section { grid-template-columns: 12rem minmax(0, 1fr); }
+}
+
+.items { display: grid; gap: 3rem; min-width: 0; }
+.item { display: grid; gap: 0.75rem; min-width: 0; }
+.item__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.875rem; }
+.item__name { font-size: var(--size-lead); font-weight: 700; line-height: 1.25; }
+.item__date { color: var(--ink-soft); font-size: var(--size-small); }
+.item__text { max-width: var(--measure); }
+.nowrap { white-space: nowrap; }
+.tag {
+  padding: 0.05rem 0.65rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.facts { display: grid; gap: 0.6rem; max-width: 40rem; }
+.facts__row { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
+.facts__label { color: var(--ink-soft); }
+.facts__label--strong { color: var(--ink); font-weight: 700; }
+.facts__value { min-width: 0; }
+.facts__value--row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.facts__value--stack { display: grid; gap: 0.5rem; justify-items: start; }
+.email { overflow-wrap: anywhere; }
+
+.terms { display: grid; gap: 1.5rem 2rem; }
+.term-col { display: grid; align-content: start; gap: 0.6rem; padding-top: 0.7rem; border-top: 2px solid var(--ink); }
+.term-col__label { font-size: var(--size-small); font-weight: 400; color: var(--ink-soft); }
+.term-col__list { display: grid; gap: 0.4rem; line-height: 1.35; }
+@media (min-width: 40rem) {
+  .terms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- labs: the working demos ---------- */
+.lab { margin-top: 0.5rem; border: 2px solid var(--ink); border-radius: 6px; min-width: 0; }
+.lab__intro { padding: 0.75rem 1rem 0.25rem; font-size: var(--size-small); color: var(--ink-soft); max-width: 44rem; }
+.lab__tabs { display: flex; flex-wrap: wrap; gap: 0 0.25rem; padding-inline: 0.5rem; border-bottom: 1px solid var(--rule); }
+.lab__tab {
+  margin-bottom: -1px;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 4px 4px 0 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--size-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab__tab:active { background: var(--mark); color: var(--on-mark); }
+.lab__tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.lab__tab[aria-selected="true"]:active { color: var(--on-mark); }
+.lab__tab:focus-visible { outline-offset: -3px; }
+@media (max-width: 30rem) {
+  /* Five tabs do not fit on one line on a phone, so there they wrap as blocks: tinted, and ink for the open one. */
+  .lab__tabs { gap: 0.375rem; padding: 0.5rem 1rem 0.875rem; }
+  .lab__tab { margin-bottom: 0; padding-inline: 0.7rem; border: 0; border-radius: 6px; background: var(--tint); color: var(--ink); }
+  .lab__tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .lab__tab:active, .lab__tab[aria-selected="true"]:active { background: var(--mark); color: var(--on-mark); }
+  .lab__tab:focus-visible { outline-offset: 2px; }
+}
+.lab__panel { display: grid; gap: 0.875rem; min-width: 0; padding: 1rem; }
+.lab__desc { max-width: var(--measure); }
+.lab__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.lab__note { font-size: 0.8125rem; color: var(--ink-soft); max-width: 44rem; }
+
+.results { display: grid; gap: 0.4rem; min-width: 0; }
+.results__status { font-weight: 700; font-variant-numeric: tabular-nums; }
+.results__status[data-state="good"] { color: var(--good); }
+.results__status[data-state="bad"] { color: var(--bad); }
+.results__out {
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: var(--tint);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.results__out--json { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.t-pass { color: var(--good); font-weight: 700; }
+.t-fail { color: var(--bad); font-weight: 700; }
+
+/* quiz */
+.quiz, .quiz__body { display: grid; gap: 1rem; min-width: 0; }
+.quiz__q { display: grid; gap: 0.2rem; }
+.quiz__q legend { margin-bottom: 0.3rem; padding: 0; font-weight: 700; }
+.quiz__opt { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.3rem 0.5rem; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.quiz__opt input { accent-color: var(--ink); flex: none; }
+.quiz__opt.is-answer { background: var(--tint); font-weight: 700; }
+.quiz__text { min-width: 0; }
+.quiz__mark { margin-left: auto; padding-left: 0.75rem; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+.quiz__verdict { margin-top: 0.25rem; font-size: var(--size-small); }
+.quiz__score { font-weight: 700; }
+
+/* flashcards */
+.deck { display: grid; gap: 0.875rem; min-width: 0; }
+.deck__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.deck__day { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: 1.375rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.flash { display: grid; gap: 0.75rem; align-content: start; min-height: 10.5rem; padding: 1rem; border-radius: 6px; background: var(--tint); }
+.flash__side { font-size: 0.8125rem; color: var(--ink-soft); }
+.flash__side:not(:first-child) { margin-top: 0.6rem; }
+.flash__text { font-size: var(--size-lead); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.flash__meta { margin-top: 0.5rem; font-size: 0.8125rem; color: var(--ink-soft); }
+.boxes { display: grid; gap: 0.4rem; }
+.box { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+.box__head { display: grid; gap: 0.15rem; }
+.box__name { font-weight: 700; font-size: var(--size-small); }
+.box__gap { font-size: 0.75rem; color: var(--ink-soft); }
+.box__cards { display: flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; }
+.box__empty { font-size: 0.8125rem; color: var(--ink-soft); }
+.box__card { display: grid; max-width: 100%; padding: 0.2rem 0.5rem; border-radius: 4px; background: var(--tint); font-size: 0.8125rem; line-height: 1.3; }
+.box__front { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.box__when { font-size: 0.6875rem; color: var(--ink-soft); }
+.box__card.is-moved { background: var(--mark); color: var(--on-mark); }
+.box__card.is-moved .box__when { color: var(--on-mark); }
+.deck__add { display: grid; gap: 0.6rem; align-items: end; }
+@media (min-width: 40rem) {
+  .deck__add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .deck__add .field__error { grid-column: 1 / -1; }
+}
+
+/* request and reply */
+.api { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
+.api .field { flex: 1 1 12rem; max-width: 22rem; }
+.wire { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; align-items: center; gap: 0.6rem; font-size: 0.8125rem; font-weight: 600; }
+.wire__line { position: relative; height: 2px; background: var(--ink); }
+.wire__dot {
+  position: absolute;
+  top: -0.375rem;
+  left: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mark);
+  opacity: 0;
+}
+.wire.is-sending .wire__dot { animation: wire-send 0.36s ease-in-out both; }
+.wire.is-replying .wire__dot { animation: wire-reply 0.36s ease-in-out both; }
+@keyframes wire-send { from { left: 0; opacity: 1; } to { left: calc(100% - 0.875rem); opacity: 1; } }
+@keyframes wire-reply { from { left: calc(100% - 0.875rem); opacity: 1; } to { left: 0; opacity: 1; } }
+.exchange { display: grid; gap: 0.75rem; min-width: 0; }
+.exchange__row { display: grid; gap: 0.25rem 1rem; align-items: baseline; min-width: 0; }
+.exchange__row dt { font-size: var(--size-small); color: var(--ink-soft); }
+.exchange__row dd { min-width: 0; overflow-wrap: anywhere; }
+.exchange__shown { display: grid; gap: 0.4rem; }
+.is-waiting .exchange__reply { opacity: 0.35; }
+.st { padding: 0.45rem 0.7rem; border-radius: 6px; background: var(--tint); }
+.st strong { margin-right: 0.35rem; }
+@media (min-width: 40rem) {
+  .exchange__row { grid-template-columns: 8.5rem minmax(0, 1fr); }
+}
+
+/* the terminal */
+.term { display: grid; border-radius: 6px; background: var(--block); color: var(--on-block); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; min-width: 0; }
+.term :focus-visible { outline-color: var(--mark); }
+.term__out { min-height: 7.5rem; max-height: 16rem; padding: 0.75rem 0.875rem 0; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.term__out:focus-visible { outline-offset: -3px; }
+.term__in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; padding: 0.25rem 0.875rem 0.75rem; }
+.term__prompt { white-space: pre-wrap; }
+.term__input {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--on-block);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.term__input:focus-visible { outline: none; border-bottom-color: var(--mark); box-shadow: 0 2px 0 var(--mark); }
+.term__enter {
+  min-height: 2rem;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--on-block);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.term__enter:active { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+
+/* code excerpts */
+.code { display: grid; gap: 0.4rem; min-width: 0; }
+.code figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; font-size: var(--size-small); }
+.code__file { font-family: var(--font-mono); font-weight: 700; overflow-wrap: anywhere; }
+.code pre {
+  padding: 0.75rem 0.875rem;
+  border-radius: 6px;
+  background: var(--tint);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  tab-size: 4;
+  overflow-x: auto;
+}
+.code pre code { font-size: inherit; }
+.hljs-comment { color: var(--ink-soft); font-style: italic; }
+.hljs-keyword, .hljs-literal { color: var(--code-key); font-weight: 700; }
+.hljs-string, .hljs-subst { color: var(--code-str); }
+.hljs-number, .hljs-meta, .hljs-built_in { color: var(--code-num); }
+.hljs-title { font-weight: 700; }
+
+/* achievements */
+.awards { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding: 0.75rem 1rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; }
+.awards__label { font-weight: 700; }
+.awards__list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.award { padding: 0.2rem 0.7rem; border: 1.5px dashed var(--ink-soft); border-radius: 999px; color: var(--ink-soft); }
+.award.is-won { border-style: solid; border-color: var(--mark); background: var(--mark); color: var(--on-mark); font-weight: 700; }
+
+/* ---------- foot ---------- */
+.foot {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+@media (hover: hover) {
+  a:hover { background: var(--mark); color: var(--on-mark); text-decoration-color: transparent; }
+  .button:not(:disabled):hover, .chip:not(:disabled):hover, .term__enter:hover { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+  .lab__tab:hover, .lab__tab[aria-selected="true"]:hover { background: var(--mark); color: var(--on-mark); }
+  .quiz__opt:hover { background: var(--tint); }
+}
+@media (pointer: coarse) {
+  .editor, .term__input { font-size: 1rem; }
+  .chip, .button--small, .term__enter { min-height: 2.5rem; }
+  .lab__tab { padding-block: 0.75rem; }
+}
+
+/* Motion: the highlighter runs across the open year once, and controls answer the reader. */
+@keyframes highlight { from { background-size: 0% 100%; } }
+@keyframes mark-in { from { background: var(--mark); color: var(--on-mark); } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .year__block--open { animation: highlight 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s backwards; }
+  .year__block { transition: transform 0.14s ease; }
+  @media (hover: hover) { .scrub.is-live .year__block:hover { transform: translateY(-3px); } }
+  .pin { transition: left 0.16s ease; }
+  .years.is-scrubbing .pin { transition: none; }
+  .award.is-won { animation: mark-in 0.9s ease reverse backwards; }
+  .exchange__reply { transition: opacity 0.2s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire__dot { animation: none !important; }
+}
+</style>
+<script>
+/* Use a theme the reader picked earlier before anything is painted. */
+try {
+  var savedTheme = window.localStorage.getItem('wa-portfolio-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') document.body.setAttribute('data-mode', savedTheme);
+} catch (e) { /* no saved theme */ }
+</script>
+
+<header class="bar" id="bar">
+  <div class="wrap bar__inner">
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#studying">Studying</a>
+      <a href="#languages">Languages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="chip theme" type="button" id="theme-toggle" hidden><span class="theme__icon" aria-hidden="true"></span><span class="theme__text" id="theme-text">Dark mode</span></button>
+  </div>
+</header>
+
+<div class="wrap page">
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <h1 class="name" id="name" data-text="Walter Aggor">Walter Aggor</h1>
+
+      <div class="intro">
+        <p class="lead">I'm a second-year Computer Science student at the University of Hertfordshire. I'm learning to build backend software, starting with APIs and the databases behind them.</p>
+        <div class="actions">
+          <a class="button button--solid" href="#contact">Contact me</a>
+          <a class="button" href="https://github.com/walteraggor" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <h2 class="visually-hidden">Degree timeline</h2>
+        <div class="scrub" id="scrub">
+          <label class="visually-hidden" for="when">Month on the timeline</label>
+          <input class="visually-hidden" type="range" id="when" min="0" max="47" step="1" value="13">
+          <ol class="years" id="years">
+            <li class="year">
+              <div class="year__ruler" aria-hidden="true"><i>S</i><i>O</i><i>N</i><i>D</i><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i></div>
+              <button class="year__block year__block--done" type="button">
+                <span class="year__dates">2025–26</span>
+                <span class="year__name">Year 1</span>
+                <span class="year__state">Done</span>
+              </button>
+            </li>
+            <li class="year">
+              <div class="year__ruler" aria-hidden="true"><i>S</i><i>O</i><i>N</i><i>D</i><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><span class="pin" id="pin" style="--at: 0.1"><span class="pin__label">Oct 2026</span></span></div>
+              <button class="year__block year__block--now" type="button">
+                <span class="year__dates">2026–27</span>
+                <span class="year__name">Year 2</span>
+                <span class="year__state">Now</span>
+              </button>
+            </li>
+            <li class="year">
+              <div class="year__ruler" aria-hidden="true"><i>S</i><i>O</i><i>N</i><i>D</i><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i></div>
+              <button class="year__block year__block--open" type="button">
+                <span class="year__dates">2027–28</span>
+                <span class="year__name">Placement year</span>
+                <span class="year__state">Open</span>
+              </button>
+            </li>
+            <li class="year">
+              <div class="year__ruler" aria-hidden="true"><i>S</i><i>O</i><i>N</i><i>D</i><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i></div>
+              <button class="year__block year__block--next" type="button">
+                <span class="year__dates">2028–29</span>
+                <span class="year__name">Final year</span>
+                <span class="year__state">Next</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+
+        <div class="readout">
+          <div class="readout__head">
+            <p class="readout__when"><span id="readout-month">October 2026</span><span class="readout__rel" id="readout-rel">now</span></p>
+            <button class="button button--small" type="button" id="back-today" hidden>Back to today</button>
+          </div>
+          <p class="readout__what"><strong id="readout-title">Year 2, semester A.</strong> <span id="readout-text">Algorithms and Data Structures, Database Systems, Accessibility and Usability, and Large-Scale Programming.</span> <a href="#contact" id="readout-contact" hidden>Contact me</a></p>
+          <p class="readout__hint" id="scrub-hint" hidden>Drag along the timeline, or choose a year, to look at another month.</p>
+        </div>
+
+        <p class="plan__note">My placement year, 2027–28, is open. If you're hiring a placement student in software engineering, <a href="#contact">contact me</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__title" id="projects-title">Projects</h2>
+      <div class="section__body">
+        <div class="items">
+          <article class="item">
+            <div class="item__head">
+              <h3 class="item__name">Programming Tutor</h3>
+              <span class="tag">Desktop app</span>
+              <span class="item__date">February 2026</span>
+            </div>
+            <p class="item__text">A desktop app for learning Python, with seven lessons, three quizzes, ten coding challenges, a code playground, flashcards and notes.</p>
+            <p class="item__text">It tests challenge answers automatically. Code runs in a separate Python process with a three-second limit, after a check that rejects imports and unsafe calls. Progress, drafts, notes and flashcards are saved in SQLite, and flashcards follow a Leitner schedule of 1, 2, 4, 7 and 14 days.</p>
+            <dl class="facts">
+              <div class="facts__row">
+                <dt class="facts__label">Stack</dt>
+                <dd class="facts__value">Python, Tkinter, SQLite</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Code</dt>
+                <dd class="facts__value"><a href="https://github.com/walteraggor/programming_tutor_v2" target="_blank" rel="noopener noreferrer" translate="no">github.com/<wbr>walteraggor/<wbr><span class="nowrap">programming_tutor_v2</span></a></dd>
+              </div>
+            </dl>
+
+            <div class="lab" id="tutor-lab" hidden>
+              <p class="lab__intro">Try it here. This is a browser version of four parts of the app. The challenges and their tests, the lesson code, the quiz questions and the review schedule come from its code.</p>
+              <div class="lab__tabs" role="tablist" aria-label="Programming Tutor demo">
+                <button class="lab__tab" type="button" role="tab" id="tutor-tab-challenges" aria-controls="tutor-panel-challenges" aria-selected="true">Challenges</button>
+                <button class="lab__tab" type="button" role="tab" id="tutor-tab-playground" aria-controls="tutor-panel-playground" aria-selected="false" tabindex="-1">Playground</button>
+                <button class="lab__tab" type="button" role="tab" id="tutor-tab-quiz" aria-controls="tutor-panel-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+                <button class="lab__tab" type="button" role="tab" id="tutor-tab-cards" aria-controls="tutor-panel-cards" aria-selected="false" tabindex="-1">Flashcards</button>
+                <button class="lab__tab" type="button" role="tab" id="tutor-tab-code" aria-controls="tutor-panel-code" aria-selected="false" tabindex="-1">Code</button>
+              </div>
+
+              <div class="lab__panel" role="tabpanel" id="tutor-panel-challenges" aria-labelledby="tutor-tab-challenges">
+                <div class="field field--inline">
+                  <label for="challenge-pick">Challenge</label>
+                  <select class="select" id="challenge-pick"></select>
+                </div>
+                <p class="lab__desc" id="challenge-desc"></p>
+                <div class="field">
+                  <label for="challenge-code">Your code</label>
+                  <textarea class="editor" id="challenge-code" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+                  <p class="field__hint">Tab indents. To leave the box, press Esc and then Tab. Ctrl and Enter runs the tests.</p>
+                </div>
+                <div class="lab__actions">
+                  <button class="button button--solid button--small" type="button" id="challenge-run">Run tests</button>
+                  <button class="button button--small" type="button" id="challenge-pass">Fill in a passing answer</button>
+                  <button class="button button--small" type="button" id="challenge-loop">Try an endless loop</button>
+                  <button class="button button--small" type="button" id="challenge-reset">Reset</button>
+                </div>
+                <div class="results" role="status">
+                  <p class="results__status" id="challenge-status">Press Run tests to check this code.</p>
+                  <pre class="results__out" id="challenge-out" hidden></pre>
+                  <p class="lab__note" id="challenge-note" hidden></p>
+                </div>
+                <p class="lab__note">Python runs here on Skulpt, a version of the language written in JavaScript, so the odd detail can differ from the desktop app. The passing answers are samples written for this page.</p>
+              </div>
+
+              <div class="lab__panel" role="tabpanel" id="tutor-panel-playground" aria-labelledby="tutor-tab-playground" hidden>
+                <div class="field">
+                  <label for="play-code">Code</label>
+                  <textarea class="editor" id="play-code" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+                  <p class="field__hint">Write any Python that needs no imports. Tab indents. To leave the box, press Esc and then Tab. Ctrl and Enter runs the code.</p>
+                </div>
+                <div class="lab__actions">
+                  <button class="button button--solid button--small" type="button" id="play-run">Run</button>
+                  <button class="button button--small" type="button" id="play-import">Try an import</button>
+                  <button class="button button--small" type="button" id="play-loop">Try an endless loop</button>
+                  <button class="button button--small" type="button" id="play-hello">Reset</button>
+                </div>
+                <div class="field field--inline">
+                  <label for="play-lesson">Or load the sample code from a lesson</label>
+                  <select class="select" id="play-lesson">
+                    <option value="">Choose a lesson</option>
+                  </select>
+                </div>
+                <div class="results" role="status">
+                  <p class="results__status" id="play-status">Press Run to see the output.</p>
+                  <pre class="results__out" id="play-out" hidden></pre>
+                  <p class="lab__note" id="play-note" hidden></p>
+                </div>
+                <p class="lab__note">Python runs here on Skulpt, a version of the language written in JavaScript, so the odd detail can differ from the desktop app.</p>
+              </div>
+
+              <div class="lab__panel" role="tabpanel" id="tutor-panel-quiz" aria-labelledby="tutor-tab-quiz" hidden>
+                <div class="chips" id="quiz-pick" role="group" aria-label="Choose a quiz"></div>
+                <form class="quiz" id="quiz-form" novalidate>
+                  <div class="quiz__body" id="quiz-body"></div>
+                  <div class="lab__actions">
+                    <button class="button button--solid button--small" type="submit" id="quiz-submit">Submit quiz</button>
+                    <button class="button button--small" type="button" id="quiz-again" hidden>Try again</button>
+                    <p class="quiz__score" id="quiz-score" role="status" hidden></p>
+                  </div>
+                </form>
+              </div>
+
+              <div class="lab__panel" role="tabpanel" id="tutor-panel-cards" aria-labelledby="tutor-tab-cards" hidden>
+                <div class="deck" id="deck">
+                  <div class="deck__top">
+                    <p class="deck__day" id="deck-day">Day 1</p>
+                    <button class="button button--small" type="button" id="deck-next-day">Go to the next day</button>
+                  </div>
+                  <div class="flash">
+                    <div id="deck-face" aria-live="polite"></div>
+                    <div class="lab__actions">
+                      <button class="button button--solid button--small" type="button" id="deck-show">Show the back</button>
+                      <button class="button button--small" type="button" id="deck-knew" hidden>I knew it</button>
+                      <button class="button button--small" type="button" id="deck-forgot" hidden>I forgot</button>
+                    </div>
+                  </div>
+                  <ol class="boxes" id="deck-boxes" aria-label="Leitner boxes"></ol>
+                  <form class="deck__add" id="deck-form" novalidate>
+                    <div class="field">
+                      <label for="deck-front">Front</label>
+                      <input class="input" id="deck-front" type="text" maxlength="120" autocomplete="off">
+                    </div>
+                    <div class="field">
+                      <label for="deck-back">Back</label>
+                      <input class="input" id="deck-back" type="text" maxlength="120" autocomplete="off">
+                    </div>
+                    <button class="button button--small" type="submit">Add card</button>
+                    <p class="field__error" id="deck-error" role="alert" hidden></p>
+                  </form>
+                  <p class="lab__note">A card you knew moves up one box and waits longer. A card you forgot goes back to box 1. The five starting cards are samples written from the app's lessons.</p>
+                </div>
+              </div>
+
+              <div class="lab__panel" role="tabpanel" id="tutor-panel-code" aria-labelledby="tutor-tab-code" hidden>
+                <figure class="code" id="code-tutor-1">
+                  <figcaption>
+                    <span>The check that runs before any code does.</span>
+                    <span><span class="code__file">backend/code_runner.py</span>, <a href="https://github.com/walteraggor/programming_tutor_v2/blob/58cc2d054cd880e3ddc44e939b5a9a296f1db54f/backend/code_runner.py#L15-L33" target="_blank" rel="noopener noreferrer">lines 15 to 33 on GitHub</a></span>
+                  </figcaption>
+                  <pre tabindex="0" role="group" aria-label="backend/code_runner.py, lines 15 to 33"><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">SafeChecker</span>(ast.NodeVisitor):
+    <span class="hljs-string">&quot;&quot;&quot;Basic static checker to block imports and dangerous calls.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_Import</span>(<span class="hljs-params">self, node</span>):
+        <span class="hljs-keyword">raise</span> SafetyViolation(<span class="hljs-string">&quot;Imports are not allowed.&quot;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_ImportFrom</span>(<span class="hljs-params">self, node</span>):
+        <span class="hljs-keyword">raise</span> SafetyViolation(<span class="hljs-string">&quot;Imports are not allowed.&quot;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit_Call</span>(<span class="hljs-params">self, node: ast.Call</span>):
+        <span class="hljs-comment"># Block direct names</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node.func, ast.Name) <span class="hljs-keyword">and</span> node.func.<span class="hljs-built_in">id</span> <span class="hljs-keyword">in</span> DANGEROUS_NAMES:
+            <span class="hljs-keyword">raise</span> SafetyViolation(<span class="hljs-string">f&quot;Use of &#x27;<span class="hljs-subst">{node.func.<span class="hljs-built_in">id</span>}</span>&#x27; is not allowed.&quot;</span>)
+        <span class="hljs-comment"># Block dunder attribute calls and dangerous module attrs</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node.func, ast.Attribute):
+            <span class="hljs-keyword">if</span> node.func.attr.startswith(<span class="hljs-string">&quot;__&quot;</span>):
+                <span class="hljs-keyword">raise</span> SafetyViolation(<span class="hljs-string">&quot;Access to dunder attributes is not allowed.&quot;</span>)
+            <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(node.func.value, ast.Name):
+                base = node.func.value.<span class="hljs-built_in">id</span>
+                <span class="hljs-keyword">if</span> base <span class="hljs-keyword">in</span> DANGEROUS_MODULES:
+                    <span class="hljs-keyword">raise</span> SafetyViolation(<span class="hljs-string">f&quot;Access to module &#x27;<span class="hljs-subst">{base}</span>&#x27; is not allowed.&quot;</span>)
+        <span class="hljs-variable language_">self</span>.generic_visit(node)</code></pre>
+                </figure>
+                <figure class="code" id="code-tutor-2">
+                  <figcaption>
+                    <span>Moving a flashcard between the five boxes.</span>
+                    <span><span class="code__file">backend/storage.py</span>, <a href="https://github.com/walteraggor/programming_tutor_v2/blob/58cc2d054cd880e3ddc44e939b5a9a296f1db54f/backend/storage.py#L158-L168" target="_blank" rel="noopener noreferrer">lines 158 to 168 on GitHub</a></span>
+                  </figcaption>
+                  <pre tabindex="0" role="group" aria-label="backend/storage.py, lines 158 to 168"><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">promote_or_demote_card</span>(<span class="hljs-params">self, card_id: <span class="hljs-built_in">int</span>, correct: <span class="hljs-built_in">bool</span></span>):
+    <span class="hljs-comment"># Leitner: box 1..5; intervals: 1d, 2d, 4d, 7d, 14d (simple)</span>
+    <span class="hljs-keyword">with</span> _connect(<span class="hljs-variable language_">self</span>.db_path) <span class="hljs-keyword">as</span> conn:
+        cur = conn.execute(<span class="hljs-string">&quot;SELECT * FROM flashcards WHERE id=?&quot;</span>, (card_id,))
+        row = cur.fetchone()
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> row: <span class="hljs-keyword">return</span>
+        box = row[<span class="hljs-string">&quot;box&quot;</span>]
+        box = <span class="hljs-built_in">min</span>(<span class="hljs-number">5</span>, box + <span class="hljs-number">1</span>) <span class="hljs-keyword">if</span> correct <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>
+        days = {<span class="hljs-number">1</span>: <span class="hljs-number">1</span>, <span class="hljs-number">2</span>: <span class="hljs-number">2</span>, <span class="hljs-number">3</span>: <span class="hljs-number">4</span>, <span class="hljs-number">4</span>: <span class="hljs-number">7</span>, <span class="hljs-number">5</span>: <span class="hljs-number">14</span>}.get(box, <span class="hljs-number">1</span>)
+        next_review = (datetime.utcnow() + timedelta(days=days)).isoformat()
+        conn.execute(<span class="hljs-string">&quot;UPDATE flashcards SET box=?, next_review=? WHERE id=?&quot;</span>, (box, next_review, card_id))</code></pre>
+                </figure>
+              </div>
+
+              <div class="awards">
+                <p class="awards__label" id="awards-label">Achievements</p>
+                <ul class="awards__list" id="awards" aria-labelledby="awards-label" aria-live="polite">
+                  <li class="award" data-award="first_quiz"><span class="award__state visually-hidden">Locked: </span>Quiz Novice: First quiz attempt</li>
+                  <li class="award" data-award="first_challenge"><span class="award__state visually-hidden">Locked: </span>Code Sprout: First challenge attempt</li>
+                  <li class="award" data-award="five_challs"><span class="award__state visually-hidden">Locked: </span>Rising Coder: 5 challenges passed</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item__head">
+              <h3 class="item__name">Python App API</h3>
+              <span class="tag">Web app</span>
+              <span class="item__date">February 2026</span>
+            </div>
+            <p class="item__text">A two-part web app. A Flask backend serves a JSON endpoint, and a Streamlit front end sends it a name and shows the reply.</p>
+            <dl class="facts">
+              <div class="facts__row">
+                <dt class="facts__label">Stack</dt>
+                <dd class="facts__value">Python, Flask, Streamlit, Requests, Gunicorn</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Code</dt>
+                <dd class="facts__value"><a href="https://github.com/walteraggor/python-app-api" target="_blank" rel="noopener noreferrer" translate="no">github.com/<wbr>walteraggor/<wbr><span class="nowrap">python-app-api</span></a></dd>
+              </div>
+            </dl>
+
+            <div class="lab" id="api-lab" hidden>
+              <p class="lab__intro">Try it here. The page works out the reply the same way backend.py does. Nothing is sent to a server.</p>
+              <div class="lab__tabs" role="tablist" aria-label="Python App API demo">
+                <button class="lab__tab" type="button" role="tab" id="api-tab-try" aria-controls="api-panel-try" aria-selected="true">Try it</button>
+                <button class="lab__tab" type="button" role="tab" id="api-tab-code" aria-controls="api-panel-code" aria-selected="false" tabindex="-1">Code</button>
+              </div>
+              <div class="lab__panel" role="tabpanel" id="api-panel-try" aria-labelledby="api-tab-try">
+                <form class="api" id="api-form" novalidate>
+                  <div class="field">
+                    <label for="api-name">What is your name?</label>
+                    <input class="input" id="api-name" type="text" value="Walter" maxlength="60" autocomplete="off" spellcheck="false">
+                  </div>
+                  <button class="button button--solid button--small" type="submit" id="api-send">Send to backend</button>
+                </form>
+                <div class="wire" id="api-wire" aria-hidden="true">
+                  <span>Streamlit front end</span>
+                  <span class="wire__line"><span class="wire__dot"></span></span>
+                  <span>Flask backend</span>
+                </div>
+                <dl class="exchange" aria-live="polite">
+                  <div class="exchange__row">
+                    <dt>Request</dt>
+                    <dd><code id="api-request">GET /api/data?name=Walter</code></dd>
+                  </div>
+                  <div class="exchange__row exchange__reply">
+                    <dt>Response</dt>
+                    <dd><pre class="results__out results__out--json" id="api-response" tabindex="0" role="group" aria-label="Response body">{
+  "data_length": 6,
+  "message": "Server processed: Walter",
+  "status": "success"
+}</pre></dd>
+                  </div>
+                  <div class="exchange__row exchange__reply">
+                    <dt>Front end shows</dt>
+                    <dd class="exchange__shown">
+                      <p class="st"><strong class="t-pass">Success</strong><span id="api-message">Server processed: Walter</span></p>
+                      <p class="st"><strong>Info</strong><span id="api-length">The backend calculated your name length as: 6</span></p>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lab__panel" role="tabpanel" id="api-panel-code" aria-labelledby="api-tab-code" hidden>
+                <figure class="code" id="code-api-1">
+                  <figcaption>
+                    <span>The one route the backend serves.</span>
+                    <span><span class="code__file">backend.py</span>, <a href="https://github.com/walteraggor/python-app-api/blob/dd14ba0e64fae9aae09248f5e5fce02e4673fa75/backend.py#L6-L15" target="_blank" rel="noopener noreferrer">lines 6 to 15 on GitHub</a></span>
+                  </figcaption>
+                  <pre tabindex="0" role="group" aria-label="backend.py, lines 6 to 15"><code><span class="hljs-comment"># This is a &#x27;Route&#x27;. The frontend will &#x27;hit&#x27; this URL to get data.</span>
+<span class="hljs-meta">@app.route(<span class="hljs-params"><span class="hljs-string">&#x27;/api/data&#x27;</span>, methods=[<span class="hljs-string">&#x27;GET&#x27;</span>]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_info</span>():
+    user_input = request.args.get(<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;Stranger&#x27;</span>)
+    <span class="hljs-comment"># Returning a Dictionary (which Flask turns into JSON)</span>
+    <span class="hljs-keyword">return</span> jsonify({
+        <span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;success&quot;</span>,
+        <span class="hljs-string">&quot;message&quot;</span>: <span class="hljs-string">f&quot;Server processed: <span class="hljs-subst">{user_input}</span>&quot;</span>,
+        <span class="hljs-string">&quot;data_length&quot;</span>: <span class="hljs-built_in">len</span>(user_input)
+    })</code></pre>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="item">
+            <div class="item__head">
+              <h3 class="item__name">Quiz Game</h3>
+              <span class="tag">Command line</span>
+              <span class="item__date">September 2024</span>
+            </div>
+            <p class="item__text">A terminal quiz with three categories. It shuffles the questions, times every answer and keeps a leaderboard in a JSON file, where a faster time breaks a tie.</p>
+            <dl class="facts">
+              <div class="facts__row">
+                <dt class="facts__label">Stack</dt>
+                <dd class="facts__value">Python, standard library only</dd>
+              </div>
+              <div class="facts__row">
+                <dt class="facts__label">Code</dt>
+                <dd class="facts__value"><a href="https://github.com/walteraggor/quiz-game" target="_blank" rel="noopener noreferrer" translate="no">github.com/<wbr>walteraggor/<wbr><span class="nowrap">quiz-game</span></a></dd>
+              </div>
+            </dl>
+
+            <div class="lab" id="game-lab" hidden>
+              <p class="lab__intro">Play it here. This is a browser version of the game with the same questions and rules. The leaderboard is kept in this browser.</p>
+              <div class="lab__tabs" role="tablist" aria-label="Quiz Game demo">
+                <button class="lab__tab" type="button" role="tab" id="game-tab-play" aria-controls="game-panel-play" aria-selected="true">Play</button>
+                <button class="lab__tab" type="button" role="tab" id="game-tab-code" aria-controls="game-panel-code" aria-selected="false" tabindex="-1">Code</button>
+              </div>
+              <div class="lab__panel" role="tabpanel" id="game-panel-play" aria-labelledby="game-tab-play">
+                <div class="term" id="term">
+                  <div class="term__out" id="term-out" role="log" aria-live="polite" aria-label="Game output" tabindex="0"></div>
+                  <form class="term__in" id="term-form" novalidate>
+                    <label class="term__prompt" id="term-prompt" for="term-input">Choose a category: </label>
+                    <input class="term__input" id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+                    <button class="term__enter" type="submit">Enter</button>
+                  </form>
+                </div>
+                <div class="lab__actions">
+                  <div class="chips" id="term-cats" role="group" aria-label="Pick a category"></div>
+                  <button class="button button--small" type="button" id="term-restart">Restart</button>
+                </div>
+              </div>
+              <div class="lab__panel" role="tabpanel" id="game-panel-code" aria-labelledby="game-tab-code" hidden>
+                <figure class="code" id="code-game-1">
+                  <figcaption>
+                    <span>Asking a question and timing the answer.</span>
+                    <span><span class="code__file">quiz_game.py</span>, <a href="https://github.com/walteraggor/quiz-game/blob/7cda06f1025e34a921fc5c3bab37a0ca938da908/quiz_game.py#L31-L42" target="_blank" rel="noopener noreferrer">lines 31 to 42 on GitHub</a></span>
+                  </figcaption>
+                  <pre tabindex="0" role="group" aria-label="quiz_game.py, lines 31 to 42"><code><span class="hljs-comment"># Function to ask a question and track correct answers</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ask_question</span>(<span class="hljs-params">question, correct_answer</span>):
+    start_time = time.time()  <span class="hljs-comment"># Start the timer</span>
+    user_answer = <span class="hljs-built_in">input</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{question}</span>: &quot;</span>).strip().lower()  <span class="hljs-comment"># Ignore stray spaces and capitals</span>
+    elapsed_time = time.time() - start_time  <span class="hljs-comment"># Measure elapsed time</span>
+
+    <span class="hljs-keyword">if</span> user_answer == correct_answer:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Correct! You took <span class="hljs-subst">{elapsed_time:<span class="hljs-number">.2</span>f}</span> seconds.&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>, elapsed_time
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Wrong! The correct answer was &#x27;<span class="hljs-subst">{correct_answer}</span>&#x27;.&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, elapsed_time</code></pre>
+                </figure>
+                <figure class="code" id="code-game-2">
+                  <figcaption>
+                    <span>Keeping only a player's best result.</span>
+                    <span><span class="code__file">quiz_game.py</span>, <a href="https://github.com/walteraggor/quiz-game/blob/7cda06f1025e34a921fc5c3bab37a0ca938da908/quiz_game.py#L69-L77" target="_blank" rel="noopener noreferrer">lines 69 to 77 on GitHub</a></span>
+                  </figcaption>
+                  <pre tabindex="0" role="group" aria-label="quiz_game.py, lines 69 to 77"><code><span class="hljs-comment"># Ask for player name and update leaderboard</span>
+player_name = <span class="hljs-built_in">input</span>(<span class="hljs-string">&quot;Enter your name for the leaderboard: &quot;</span>).strip()
+<span class="hljs-keyword">if</span> player_name <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> leaderboard:
+    leaderboard[player_name] = {<span class="hljs-string">&quot;score&quot;</span>: total_score, <span class="hljs-string">&quot;time&quot;</span>: total_time}
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-comment"># Compare score and update if the current score is better</span>
+    previous = leaderboard[player_name]
+    <span class="hljs-keyword">if</span> total_score &gt; previous[<span class="hljs-string">&quot;score&quot;</span>] <span class="hljs-keyword">or</span> (total_score == previous[<span class="hljs-string">&quot;score&quot;</span>] <span class="hljs-keyword">and</span> total_time &lt; previous[<span class="hljs-string">&quot;time&quot;</span>]):
+        leaderboard[player_name] = {<span class="hljs-string">&quot;score&quot;</span>: total_score, <span class="hljs-string">&quot;time&quot;</span>: total_time}</code></pre>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="item__text">Smaller practice work is on GitHub too, including <a href="https://github.com/walteraggor/pokemon-api-demo" target="_blank" rel="noopener noreferrer">a JavaScript script that fetches Pokémon data from the public PokéAPI</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="studying" aria-labelledby="studying-title">
+      <h2 class="section__title" id="studying-title">Studying</h2>
+      <div class="section__body">
+        <div class="item">
+          <h3 class="item__name">BSc (Hons) Computer Science</h3>
+          <p class="item__text">University of Hertfordshire, 2025 to 2029, including a placement year.</p>
+        </div>
+
+        <div class="terms">
+          <section class="term-col" aria-labelledby="term-a">
+            <h4 class="term-col__label" id="term-a">Semester A, now</h4>
+            <ul class="term-col__list">
+              <li>Algorithms and Data Structures</li>
+              <li>Database Systems</li>
+              <li>Accessibility and Usability</li>
+            </ul>
+          </section>
+          <section class="term-col" aria-labelledby="term-year">
+            <h4 class="term-col__label" id="term-year">All year</h4>
+            <ul class="term-col__list">
+              <li>Principles and Practices of Large-Scale Programming</li>
+            </ul>
+          </section>
+          <section class="term-col" aria-labelledby="term-b">
+            <h4 class="term-col__label" id="term-b">Semester B, from January</h4>
+            <ul class="term-col__list">
+              <li>Artificial Intelligence</li>
+              <li>Computing Things (Internet of Things)</li>
+              <li>Operating Systems and Networks</li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="item__text">First year covered programming in Python, discrete maths, how computers work from silicon up to C, algorithmic problem solving and a team software project.</p>
+      </div>
+    </section>
+
+    <section class="section" id="languages" aria-labelledby="languages-title">
+      <h2 class="section__title" id="languages-title">Languages</h2>
+      <div class="section__body">
+        <dl class="facts">
+          <div class="facts__row">
+            <dt class="facts__label facts__label--strong">Python</dt>
+            <dd class="facts__value facts__value--stack">
+              <span>My main language. Programming Tutor, Python App API and Quiz Game are all written in it.</span>
+              <button class="button button--small" type="button" data-open-tab="tutor-tab-playground" data-target="#play-code" hidden>Run some Python here</button>
+            </dd>
+          </div>
+          <div class="facts__row">
+            <dt class="facts__label facts__label--strong">Java</dt>
+            <dd class="facts__value">Learning it this year.</dd>
+          </div>
+          <div class="facts__row">
+            <dt class="facts__label facts__label--strong">SQL</dt>
+            <dd class="facts__value facts__value--stack">
+              <span>SQLite queries in Programming Tutor, and Oracle in this semester's Database Systems module.</span>
+              <button class="button button--small" type="button" data-open-tab="tutor-tab-code" data-target="#code-tutor-2 pre" hidden>See two of the queries</button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title">Contact</h2>
+      <div class="section__body">
+        <dl class="facts">
+          <div class="facts__row">
+            <dt class="facts__label">Email</dt>
+            <dd class="facts__value facts__value--row">
+              <span class="email" id="email-address" translate="no">aggorwalter@gmail.com</span>
+              <button class="button button--small" id="copy-email" type="button">Copy email</button>
+              <span class="visually-hidden" id="copy-status" role="status"></span>
+            </dd>
+          </div>
+          <div class="facts__row">
+            <dt class="facts__label">GitHub</dt>
+            <dd class="facts__value"><a href="https://github.com/walteraggor" target="_blank" rel="noopener noreferrer" translate="no">github.com/walteraggor</a></dd>
+          </div>
+          <div class="facts__row">
+            <dt class="facts__label">Based in</dt>
+            <dd class="facts__value">Hertfordshire, UK</dd>
+          </div>
+          <div class="facts__row" id="uk-time-row" hidden>
+            <dt class="facts__label">My time</dt>
+            <dd class="facts__value"><span id="uk-time"></span> right now<span id="uk-diff"></span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Updated October 2026</p>
+  </footer>
+</div>
+
+<script type="application/json" id="site-data">{"python":{"url":"https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js","sys":"var $builtinmodule=function(){var b,a=Math.pow,c={},d=[],e=Sk.getSysArgv();for(b=0;b\u003ce.length;++b)d.push(new Sk.builtin.str(e[b]));return c.argv=new Sk.builtins.list(d),c.copyright=new Sk.builtin.str(\"Copyright 2009-2010 Scott Graham.\\nAll Rights Reserved.\\n\"),Sk.__future__.python3?(c.version=\"3.7(ish) [Skulpt]\",c.version_info=new Sk.builtin.tuple([new Sk.builtin.int_(3),new Sk.builtin.int_(7)])):(c.version=\"2.7(ish) [Skulpt]\",c.version_info=new Sk.builtin.tuple([new Sk.builtin.int_(2),new Sk.builtin.int_(7)])),c.maxint=new Sk.builtin.int_(a(2,53)-1),c.maxsize=new Sk.builtin.int_(a(2,53)-1),c.modules=Sk.sysmodules,c.path=Sk.realsyspath,c.getExecutionLimit=new Sk.builtin.func(function(){return null===Sk.execLimit?Sk.builtin.none.none$:new Sk.builtin.int_(Sk.execLimit)}),c.setExecutionLimit=new Sk.builtin.func(function(a){if(null===Sk.execLimit)throw new Sk.builtin.NotImplementedError(\"Execution limiting is not enabled\");void 0!==a&&(Sk.execLimit=Sk.builtin.asnum$(a))}),c.resetTimeout=new Sk.builtin.func(function(){Sk.execStart=new Date}),c.getYieldLimit=new Sk.builtin.func(function(){return null===Sk.yieldLimit?Sk.builtin.none.none$:new Sk.builtin.int_(Sk.yieldLimit)}),c.setYieldLimit=new Sk.builtin.func(function(a){if(null===Sk.yieldLimit)throw new Sk.builtin.NotImplementedError(\"Yielding is not enabled\");void 0!==a&&(Sk.yieldLimit=Sk.builtin.asnum$(a))}),c.debug=new Sk.builtin.func(function(){return Sk.builtin.none.none$}),c.__stdout__=new Sk.builtin.file(new Sk.builtin.str(\"/dev/stdout\"),new Sk.builtin.str(\"w\")),c.__stdin__=new Sk.builtin.file(new Sk.builtin.str(\"/dev/stdin\"),new Sk.builtin.str(\"r\")),c.stdout=c.__stdout__,c.stdin=c.__stdin__,c};"},"challenges":[{"id":"ch_add_01","title":"Write add(a, b)","description":"Return the sum of a and b.","starter_code":"def add(a, b):\n    return 0\n","function_name":"add","tests":[{"name":"small ints","name_repr":"'small ints'","args_repr":"[2, 3]","expected_repr":"5"},{"name":"negatives","name_repr":"'negatives'","args_repr":"[-5, 7]","expected_repr":"2"},{"name":"floats","name_repr":"'floats'","args_repr":"[2.5, 0.5]","expected_repr":"3.0"}],"examples":{"pass":"def add(a, b):\n    return a + b\n","loop":"def add(a, b):\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"small ints","ok":false,"message":"expected 5, got 0"},{"name":"negatives","ok":false,"message":"expected 2, got 0"},{"name":"floats","ok":false,"message":"expected 3.0, got 0"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"small ints","ok":true,"message":""},{"name":"negatives","ok":true,"message":""},{"name":"floats","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_pal_02","title":"Check Palindrome","description":"Implement is_palindrome(s) ignoring case and spaces.","starter_code":"def is_palindrome(s: str) -> bool:\n    return False\n","function_name":"is_palindrome","tests":[{"name":"simple true","name_repr":"'simple true'","args_repr":"['racecar']","expected_repr":"True"},{"name":"with spaces/case","name_repr":"'with spaces/case'","args_repr":"['Never odd or even']","expected_repr":"True"},{"name":"false case","name_repr":"'false case'","args_repr":"['python']","expected_repr":"False"}],"examples":{"pass":"def is_palindrome(s: str) -> bool:\n    letters = s.replace(\" \", \"\").lower()\n    return letters == letters[::-1]\n","loop":"def is_palindrome(s: str) -> bool:\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"simple true","ok":false,"message":"expected True, got False"},{"name":"with spaces/case","ok":false,"message":"expected True, got False"},{"name":"false case","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"simple true","ok":true,"message":""},{"name":"with spaces/case","ok":true,"message":""},{"name":"false case","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_rev_03","title":"Reverse String","description":"Implement reverse_str(s) that returns s reversed.","starter_code":"def reverse_str(s: str) -> str:\n    return ''\n","function_name":"reverse_str","tests":[{"name":"simple","name_repr":"'simple'","args_repr":"['abc']","expected_repr":"'cba'"},{"name":"empty","name_repr":"'empty'","args_repr":"['']","expected_repr":"''"}],"examples":{"pass":"def reverse_str(s: str) -> str:\n    return s[::-1]\n","loop":"def reverse_str(s: str) -> str:\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"simple","ok":false,"message":"expected 'cba', got ''"},{"name":"empty","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"simple","ok":true,"message":""},{"name":"empty","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_unique_04","title":"Unique Elements","description":"unique_list(lst) → list of unique items in order of first appearance.","starter_code":"def unique_list(lst):\n    return []\n","function_name":"unique_list","tests":[{"name":"basic","name_repr":"'basic'","args_repr":"[[1, 1, 2, 3, 2]]","expected_repr":"[1, 2, 3]"},{"name":"strings","name_repr":"'strings'","args_repr":"[['a', 'a', 'b']]","expected_repr":"['a', 'b']"}],"examples":{"pass":"def unique_list(lst):\n    seen = []\n    for item in lst:\n        if item not in seen:\n            seen.append(item)\n    return seen\n","loop":"def unique_list(lst):\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"basic","ok":false,"message":"expected [1, 2, 3], got []"},{"name":"strings","ok":false,"message":"expected ['a', 'b'], got []"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"basic","ok":true,"message":""},{"name":"strings","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_freq_05","title":"Char Frequency","description":"char_freq(s) → dict of {char: count}.","starter_code":"def char_freq(s: str):\n    return {}\n","function_name":"char_freq","tests":[{"name":"small","name_repr":"'small'","args_repr":"['abba']","expected_repr":"{'a': 2, 'b': 2}"}],"examples":{"pass":"def char_freq(s: str):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    return counts\n","loop":"def char_freq(s: str):\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"small","ok":false,"message":"expected {'a': 2, 'b': 2}, got {}"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"small","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_sum_06","title":"Sum Positives","description":"sum_positives(lst) → sum of positive numbers only.","starter_code":"def sum_positives(lst):\n    return 0\n","function_name":"sum_positives","tests":[{"name":"basic","name_repr":"'basic'","args_repr":"[[1, -2, 3, 0]]","expected_repr":"4"}],"examples":{"pass":"def sum_positives(lst):\n    total = 0\n    for n in lst:\n        if n > 0:\n            total += n\n    return total\n","loop":"def sum_positives(lst):\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"basic","ok":false,"message":"expected 4, got 0"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"basic","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_isprime_07","title":"Is Prime","description":"is_prime(n) → True if prime; else False (n>=0).","starter_code":"def is_prime(n: int) -> bool:\n    return False\n","function_name":"is_prime","tests":[{"name":"2","name_repr":"'2'","args_repr":"[2]","expected_repr":"True"},{"name":"9","name_repr":"'9'","args_repr":"[9]","expected_repr":"False"},{"name":"17","name_repr":"'17'","args_repr":"[17]","expected_repr":"True"}],"examples":{"pass":"def is_prime(n: int) -> bool:\n    if n \u003c 2:\n        return False\n    d = 2\n    while d * d \u003c= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n","loop":"def is_prime(n: int) -> bool:\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"2","ok":false,"message":"expected True, got False"},{"name":"9","ok":true,"message":""},{"name":"17","ok":false,"message":"expected True, got False"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"2","ok":true,"message":""},{"name":"9","ok":true,"message":""},{"name":"17","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_fizz_08","title":"FizzBuzz","description":"fizzbuzz(n) → list 1..n, multiples of 3→'Fizz', 5→'Buzz', 15→'FizzBuzz'.","starter_code":"def fizzbuzz(n:int):\n    return []\n","function_name":"fizzbuzz","tests":[{"name":"n=5","name_repr":"'n=5'","args_repr":"[5]","expected_repr":"[1, 2, 'Fizz', 4, 'Buzz']"}],"examples":{"pass":"def fizzbuzz(n:int):\n    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            out.append('FizzBuzz')\n        elif i % 3 == 0:\n            out.append('Fizz')\n        elif i % 5 == 0:\n            out.append('Buzz')\n        else:\n            out.append(i)\n    return out\n","loop":"def fizzbuzz(n:int):\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"n=5","ok":false,"message":"expected [1, 2, 'Fizz', 4, 'Buzz'], got []"}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"n=5","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_anagram_09","title":"Anagram Check","description":"is_anagram(a,b) → True if words are anagrams (ignore spaces/case).","starter_code":"def is_anagram(a:str,b:str)->bool:\n    return False\n","function_name":"is_anagram","tests":[{"name":"yes","name_repr":"'yes'","args_repr":"['listen', 'silent']","expected_repr":"True"},{"name":"no","name_repr":"'no'","args_repr":"['hello', 'world']","expected_repr":"False"}],"examples":{"pass":"def is_anagram(a:str,b:str)->bool:\n    def letters(word):\n        return sorted(word.replace(\" \", \"\").lower())\n    return letters(a) == letters(b)\n","loop":"def is_anagram(a:str,b:str)->bool:\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"yes","ok":false,"message":"expected True, got False"},{"name":"no","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"yes","ok":true,"message":""},{"name":"no","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}},{"id":"ch_balance_10","title":"Parentheses Balance","description":"is_balanced(s) → True if parentheses (), [], {} are balanced.","starter_code":"def is_balanced(s:str)->bool:\n    return False\n","function_name":"is_balanced","tests":[{"name":"ok","name_repr":"'ok'","args_repr":"['([]){}']","expected_repr":"True"},{"name":"bad","name_repr":"'bad'","args_repr":"['([)]']","expected_repr":"False"}],"examples":{"pass":"def is_balanced(s:str)->bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n","loop":"def is_balanced(s:str)->bool:\n    while True:\n        pass\n"},"recorded":{"starter":{"ok":false,"tests":[{"name":"ok","ok":false,"message":"expected True, got False"},{"name":"bad","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"pass":{"ok":true,"tests":[{"name":"ok","ok":true,"message":""},{"name":"bad","ok":true,"message":""}],"stdout":"","stderr":"","timedOut":false},"loop":{"ok":false,"tests":[],"stdout":"","stderr":"","timedOut":true}}}],"playground":{"examples":[{"id":"hello","code":"# Write code and press Run.\nprint('Hello, world!')\n","recorded":{"ok":true,"stdout":"Hello, world!\n","stderr":"","timedOut":false}},{"id":"import","code":"import os\nprint(os.getcwd())\n","recorded":{"ok":false,"stdout":"","stderr":"Imports are not allowed.","timedOut":false}},{"id":"loop","code":"count = 0\nwhile True:\n    count += 1\n","recorded":{"ok":false,"stdout":"","stderr":"","timedOut":true}},{"id":"lesson-0","code":"x=10; y=3; print('x+y=', x+y)\n","recorded":{"ok":true,"stdout":"x+y= 13\n","stderr":"","timedOut":false}},{"id":"lesson-1","code":"for i in range(3):\n    print('i=', i)\nn=2\nwhile n>0:\n    print(n); n-=1\n","recorded":{"ok":true,"stdout":"i= 0\ni= 1\ni= 2\n2\n1\n","stderr":"","timedOut":false}},{"id":"lesson-2","code":"nums=[1,2,3]; nums.append(4); print(nums)\n","recorded":{"ok":true,"stdout":"[1, 2, 3, 4]\n","stderr":"","timedOut":false}},{"id":"lesson-3","code":"def add(a,b=0): return a+b\nprint(add(2,3), add(5))\n","recorded":{"ok":true,"stdout":"5 5\n","stderr":"","timedOut":false}},{"id":"lesson-4","code":"# Reads a file named sample.txt\nwith open('sample.txt','w') as f:\n    f.write('hello')\nwith open('sample.txt') as f:\n    print(f.read())\n","recorded":{"ok":false,"stdout":"","stderr":"Use of 'open' is not allowed.","timedOut":false}},{"id":"lesson-5","code":"try:\n    x = int('notint')\nexcept ValueError as e:\n    print('Oops:', e)\n","recorded":{"ok":true,"stdout":"Oops: invalid literal for int() with base 10: 'notint'\n","stderr":"","timedOut":false}},{"id":"lesson-6","code":"class Point:\n    def __init__(self,x,y): self.x=x; self.y=y\n    def dist(self): return (self.x**2 + self.y**2) ** 0.5\nprint(Point(3,4).dist())\n","recorded":{"ok":true,"stdout":"5.0\n","stderr":"","timedOut":false}}]},"lessons":[{"title":"Python Basics: Variables & Types"},{"title":"Control Flow: if/elif/else, for, while"},{"title":"Data Types: Lists, Tuples, Dicts, Sets"},{"title":"Functions & Parameters"},{"title":"Files & Context Managers"},{"title":"Errors & Exceptions"},{"title":"OOP Basics: Classes & Methods"}],"quizzes":[{"id":"quiz_basics_01","title":"Python Basics Quiz","questions":[{"id":"q1","prompt":"What is the output of: print(type(42))","options":["\u003cclass 'int'>","\u003ctype 'int'>","int","42"],"correct_index":0,"explanation":"In Python 3, `type(42)` returns `\u003cclass 'int'>`."},{"id":"q2","prompt":"Which of these is a valid variable name?","options":["2name","name_2","class","first-name"],"correct_index":1,"explanation":"Can't start with digits, can't be keywords, no hyphens."},{"id":"q3","prompt":"What does `bool('')` evaluate to?","options":["True","False"],"correct_index":1,"explanation":"Empty string is falsy."}]},{"id":"quiz_collections_02","title":"Collections & Loops","questions":[{"id":"q1","prompt":"Which is immutable?","options":["list","dict","tuple","set"],"correct_index":2,"explanation":"Tuples are immutable."},{"id":"q2","prompt":"What does `len({1,1,2})` return?","options":["3","2","1"],"correct_index":1,"explanation":"Set removes duplicates → {1,2} so length is 2."}]},{"id":"quiz_funcs_03","title":"Functions & Errors","questions":[{"id":"q1","prompt":"`def f(a,b=1): return a+b; f(2)` returns?","options":["TypeError","3","None","'2'"],"correct_index":1,"explanation":"Uses default b=1."},{"id":"q2","prompt":"Which block always runs if present?","options":["try","except","else","finally"],"correct_index":3,"explanation":"`finally` always executes."}]}],"cards":[{"front":"Which collection is ordered and cannot be changed?","back":"A tuple."},{"front":"What does a set hold?","back":"Unique items."},{"front":"Which block always runs: try, except, else or finally?","back":"finally"},{"front":"Which keyword raises an exception?","back":"raise"},{"front":"Which method sets up a new object?","back":"__init__"}],"quizGame":{"General Knowledge":[{"question":"What is the capital of France?","answer":"paris"},{"question":"What is the largest ocean?","answer":"pacific"},{"question":"Who wrote '1984'?","answer":"george orwell"}],"Science":[{"question":"What is the chemical symbol for water?","answer":"h2o"},{"question":"How many planets are in our solar system?","answer":"8"},{"question":"What gas do plants absorb from the atmosphere?","answer":"carbon dioxide"}],"Math":[{"question":"What is 12 * 12?","answer":"144"},{"question":"What is the square root of 81?","answer":"9"},{"question":"What is 50% of 200?","answer":"100"}]},"timeline":{"periods":[{"from":0,"to":11,"title":"Year 1","text":"Programming in Python, discrete maths, how computers work from silicon up to C, algorithmic problem solving and a team software project."},{"from":12,"to":15,"title":"Year 2, semester A","text":"Algorithms and Data Structures, Database Systems, Accessibility and Usability, and Large-Scale Programming."},{"from":16,"to":20,"title":"Year 2, semester B","text":"Artificial Intelligence, Computing Things (Internet of Things), Operating Systems and Networks, and the rest of Large-Scale Programming."},{"from":21,"to":23,"title":"Summer 2027","text":"The break between second year and the placement year."},{"from":24,"to":35,"title":"Placement year","text":"Open. This is the year I could be working with you.","contact":true},{"from":36,"to":47,"title":"Final year","text":"Back at Hertfordshire to finish the degree."}],"events":{"5":"I built Programming Tutor and Python App API this month."}}}</script>
+<script>
+/* A browser port of backend/code_runner.py and RunService in backend/services.py from Programming Tutor
+   (walteraggor/programming_tutor_v2). The app starts a separate Python process; here the code runs on
+   Skulpt, a Python interpreter written in JavaScript (skulpt.org, MIT licence, copyright Scott Graham
+   and the Skulpt contributors). Skulpt's small sys module is passed in as text so that print() works
+   without loading its whole standard library. */
+function createPyRunner(Sk, sysModuleSource) {
+  var DANGEROUS_NAMES = ['__import__', 'eval', 'exec', 'open', 'compile', 'input', 'globals', 'locals', 'vars', 'breakpoint'];
+  var DANGEROUS_MODULES = ['os', 'sys', 'subprocess', 'pathlib', 'shutil', 'socket', 'ctypes', 'resource', 'multiprocessing'];
+
+  function configure(onOutput, limitMs) {
+    Sk.configure({
+      output: onOutput,
+      read: function (file) {
+        if (file === 'src/builtin/sys.js' && sysModuleSource) return sysModuleSource;
+        throw new Error("File not found: '" + file + "'");
+      },
+      __future__: Sk.python3,
+      execLimit: limitMs,
+      killableWhile: true,
+      killableFor: true,
+      yieldLimit: 100
+    });
+  }
+
+  /* static_safety_check: walk the syntax tree in source order and stop at the first thing the app refuses. */
+  function findViolation(node) {
+    if (!node || typeof node !== 'object') return null;
+    var i, found;
+    if (Array.isArray(node)) {
+      for (i = 0; i < node.length; i++) { found = findViolation(node[i]); if (found) return found; }
+      return null;
+    }
+    if (!node._astname) return null;
+    if (node._astname === 'Import' || node._astname === 'ImportFrom') return 'Imports are not allowed.';
+    if (node._astname === 'Call' && node.func) {
+      var f = node.func;
+      if (f._astname === 'Name' && DANGEROUS_NAMES.indexOf(f.id.v) !== -1) return "Use of '" + f.id.v + "' is not allowed.";
+      if (f._astname === 'Attribute') {
+        if (String(f.attr.v).indexOf('__') === 0) return 'Access to dunder attributes is not allowed.';
+        if (f.value && f.value._astname === 'Name' && DANGEROUS_MODULES.indexOf(f.value.id.v) !== -1) return "Access to module '" + f.value.id.v + "' is not allowed.";
+      }
+    }
+    var fields = node._fields || [];
+    for (i = 0; i < fields.length; i += 2) { found = findViolation(node[fields[i]]); if (found) return found; }
+    return null;
+  }
+
+  function safetyViolation(code) {
+    var tree;
+    try {
+      var parsed = Sk.parse('<stdin>', code);
+      tree = Sk.astFromParse(parsed.cst, '<stdin>', parsed.flags);
+    } catch (e) {
+      return null;               // like the app: code that does not parse is left for the run to report
+    }
+    return findViolation(tree);
+  }
+
+  function isTimeLimit(e) { return !!(Sk.builtin.TimeLimitError && e instanceof Sk.builtin.TimeLimitError); }
+  function errorText(e) {
+    try { if (e && typeof e.toString === 'function') return e.toString(); } catch (ignore) {}
+    return String(e);
+  }
+  function runModule(code) {
+    return Sk.misceval.asyncToPromise(function () { return Sk.importMainWithBody('<stdin>', false, code, true); });
+  }
+
+  /* RunService.run_arbitrary */
+  function runArbitrary(code, limitMs) {
+    limitMs = limitMs || 3000;
+    var out = [];
+    configure(function (s) { out.push(s); }, limitMs);
+    var blocked = safetyViolation(code);
+    if (blocked) return Promise.resolve({ ok: false, stdout: '', stderr: blocked, timedOut: false });
+    return runModule(code).then(function () {
+      return { ok: true, stdout: out.join(''), stderr: '', timedOut: false };
+    }, function (e) {
+      if (isTimeLimit(e)) return { ok: false, stdout: out.join(''), stderr: '', timedOut: true };
+      return { ok: false, stdout: out.join(''), stderr: errorText(e), timedOut: false };
+    });
+  }
+
+  /* build_function_test_harness. The app prints the results with repr() and reads them back;
+     here the same function hands them straight over. */
+  function buildHarness(studentCode, functionName, tests) {
+    var lines = [studentCode, '', 'def __run_tests__():', '    results = []'];
+    tests.forEach(function (t, idx) {
+      lines.push(
+        '    # Test ' + (idx + 1) + ': ' + t.name_repr,
+        '    try:',
+        '        _res = ' + functionName + '(*' + t.args_repr + ')',
+        '        _ok = (_res == ' + t.expected_repr + ')',
+        "        _msg = '' if _ok else 'expected ' + repr(" + t.expected_repr + ") + ', got ' + repr(_res)",
+        '    except Exception as e:',
+        '        _ok = False',
+        "        _msg = 'exception: ' + repr(e)",
+        "    results.append({'name': " + t.name_repr + ", 'ok': _ok, 'message': _msg})"
+      );
+    });
+    lines.push('    return results');
+    return lines.join('\n');
+  }
+
+  /* RunService.run_challenge_tests */
+  function runChallenge(code, challenge, limitMs) {
+    limitMs = limitMs || 3000;
+    var out = [];
+    configure(function (s) { out.push(s); }, limitMs);
+    var blocked = safetyViolation(code);      /* reported the way the app reports it: as an error, with no tests run */
+    if (blocked) return Promise.resolve({ ok: false, tests: [], stdout: '', stderr: blocked, timedOut: false });
+    var harness = buildHarness(code, challenge.function_name, challenge.tests);
+    return runModule(harness).then(function (mod) {
+      var fn = mod.tp$getattr(new Sk.builtin.str('__run_tests__'));
+      return Sk.misceval.asyncToPromise(function () { return Sk.misceval.callsimOrSuspendArray(fn, []); });
+    }).then(function (pyResults) {
+      var tests = Sk.ffi.remapToJs(pyResults).map(function (t) { return { name: String(t.name), ok: !!t.ok, message: String(t.message) }; });
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      return { ok: passed === challenge.tests.length, tests: tests, stdout: out.join(''), stderr: '', timedOut: false };
+    }, function (e) {
+      if (isTimeLimit(e)) return { ok: false, tests: [], stdout: out.join(''), stderr: '', timedOut: true };
+      return { ok: false, tests: [], stdout: out.join(''), stderr: errorText(e), timedOut: false };
+    });
+  }
+
+  function run(job) {
+    if (job.kind === 'challenge') return runChallenge(job.code, job.challenge, job.limit);
+    return runArbitrary(job.code, job.limit);
+  }
+
+  return { run: run, safetyViolation: safetyViolation };
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = createPyRunner;
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('site-data').textContent);
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var clamp = function (n, lo, hi) { return Math.max(lo, Math.min(hi, n)); };
+
+  /* Browser storage can be missing or blocked, so every read and write is optional. */
+  var store = {
+    get: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* not kept */ } },
+    remove: function (key) { try { window.localStorage.removeItem(key); } catch (e) { /* nothing to remove */ } }
+  };
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (key) {
+      var value = attrs[key];
+      if (value === false || value === null || value === undefined) return;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key === 'hidden') node.hidden = !!value;
+      else node.setAttribute(key, value === true ? '' : value);
+    });
+    (children || []).forEach(function (child) {
+      node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+    });
+    return node;
+  }
+
+  /* Text with `backticks` becomes text with <code> runs, without touching innerHTML. */
+  function withCode(text) {
+    var frag = document.createDocumentFragment();
+    String(text).split('`').forEach(function (part, i) {
+      if (part === '') return;
+      frag.appendChild(i % 2 ? el('code', { text: part }) : document.createTextNode(part));
+    });
+    return frag;
+  }
+
+  /* ---------- theme switch ---------- */
+  (function theme() {
+    var KEY = 'wa-portfolio-theme';
+    var button = $('#theme-toggle'), label = $('#theme-text');
+    if (!button || !label) return;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function current() {
+      var mine = document.body.getAttribute('data-mode');
+      if (mine === 'dark' || mine === 'light') return mine;
+      var host = document.documentElement.getAttribute('data-theme');
+      if (host === 'dark' || host === 'light') return host;
+      return media && media.matches ? 'dark' : 'light';
+    }
+    function paint() { label.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
+
+    button.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-mode', next);
+      store.set(KEY, next);
+      paint();
+    });
+    if (media && media.addEventListener) media.addEventListener('change', paint);
+    /* If the viewer changes the theme outside the page, that newer choice wins.
+       Changes in the first moments are the viewer applying its setting on load, not a new choice. */
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (window.performance.now() < 1500) return;
+        document.body.removeAttribute('data-mode');
+        store.remove(KEY);
+        paint();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    button.hidden = false;
+    paint();
+  })();
+
+  /* ---------- section links: mark where the reader is ---------- */
+  (function spy() {
+    var bar = $('#bar');
+    var links = $$('.bar__nav a');
+    if (!bar || !links.length) return;
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var queued = false;
+    var chosen = -1;      /* the link the reader clicked; near the end of the page several sections share one scroll position */
+
+    function update() {
+      queued = false;
+      var line = bar.getBoundingClientRect().bottom + 32;
+      var active = -1;
+      sections.forEach(function (section, i) { if (section && section.getBoundingClientRect().top <= line) active = i; });
+      var doc = document.documentElement;
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2) active = sections.length - 1;
+      if (chosen !== -1) active = chosen;
+      links.forEach(function (a, i) {
+        if (i === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      bar.classList.toggle('is-stuck', window.scrollY > 4);
+    }
+    function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+    function release() { if (chosen !== -1) { chosen = -1; queue(); } }
+    links.forEach(function (a, i) { a.addEventListener('click', function () { chosen = i; queue(); }); });
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (type) { window.addEventListener(type, release, { passive: true }); });
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  })();
+
+  /* ---------- the name: a highlighter stroke follows the pointer ---------- */
+  (function nameStroke() {
+    var name = $('#name');
+    if (!name || !window.PointerEvent) return;
+    function follow(e) {
+      var box = name.getBoundingClientRect();
+      name.classList.remove('is-leaving');
+      name.style.setProperty('--x', (clamp((e.clientX - box.left) / box.width, 0, 1) * 100).toFixed(2));
+    }
+    function lift() {
+      if (!reduceMotion) name.classList.add('is-leaving');
+      name.style.setProperty('--x', '0');
+    }
+    name.addEventListener('pointerdown', follow);
+    name.addEventListener('pointermove', follow);
+    name.addEventListener('pointerleave', lift);
+    name.addEventListener('pointercancel', lift);
+    name.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lift(); });
+  })();
+
+  /* ---------- the degree timeline: drag or step through 48 months ---------- */
+  (function timeline() {
+    var years = $('#years');
+    var range = $('#when');
+    var pin = $('#pin');
+    if (!years || !range || !pin) return;
+    var rulers = $$('.year__ruler', years);
+    var blocks = $$('.year__block', years);
+    var pinLabel = $('.pin__label', pin);
+    var monthEl = $('#readout-month');
+    var relEl = $('#readout-rel');
+    var titleEl = $('#readout-title');
+    var textEl = $('#readout-text');
+    var contactEl = $('#readout-contact');
+    var backBtn = $('#back-today');
+    var scrub = $('#scrub');
+    var PERIODS = DATA.timeline.periods;
+    var EVENTS = DATA.timeline.events;
+    var MONTHS = 48;
+
+    function todayPosition() {
+      var now = new Date();
+      var daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      var index = (now.getFullYear() - 2025) * 12 + (now.getMonth() - 8);
+      return { index: index, part: (now.getDate() - 1) / daysInMonth, inRange: index >= 0 && index < MONTHS };
+    }
+    var today = todayPosition();
+    var current = today.inRange ? today.index : (today.index < 0 ? 0 : MONTHS - 1);
+
+    function dateOf(i) { return new Date(2025, 8 + i, 1); }
+    function label(i, long) { return dateOf(i).toLocaleDateString('en-GB', { month: long ? 'long' : 'short', year: 'numeric' }); }
+    function periodOf(i) {
+      for (var k = 0; k < PERIODS.length; k++) if (i >= PERIODS[k].from && i <= PERIODS[k].to) return PERIODS[k];
+      return PERIODS[PERIODS.length - 1];
+    }
+    function distance(diff) {
+      if (diff === 0) return 'now';
+      var n = Math.abs(diff), y = Math.floor(n / 12), m = n % 12, parts = [];
+      if (y) parts.push(y + (y === 1 ? ' year' : ' years'));
+      if (m) parts.push(m + (m === 1 ? ' month' : ' months'));
+      return diff < 0 ? parts.join(', ') + ' ago' : 'in ' + parts.join(', ');
+    }
+
+    function show(i) {
+      current = clamp(Math.round(i), 0, MONTHS - 1);
+      var year = Math.floor(current / 12), month = current % 12;
+      var isToday = today.inRange && current === today.index;
+      var at = (month + (isToday ? today.part : 0.5)) / 12;
+      if (pin.parentNode !== rulers[year]) rulers[year].appendChild(pin);
+      pin.style.setProperty('--at', at.toFixed(4));
+      pin.classList.toggle('pin--late', at > 0.6);
+      pin.hidden = false;
+      pinLabel.textContent = label(current, false);
+
+      var period = periodOf(current);
+      monthEl.textContent = label(current, true);
+      relEl.textContent = today.inRange ? distance(current - today.index) : '';
+      titleEl.textContent = period.title + '.';
+      textEl.textContent = period.text + (EVENTS[current] ? ' ' + EVENTS[current] : '');
+      contactEl.hidden = !period.contact;
+      backBtn.hidden = !today.inRange || isToday;
+
+      blocks.forEach(function (block, y) { block.setAttribute('aria-pressed', y === year ? 'true' : 'false'); });
+      range.value = String(current);
+      range.setAttribute('aria-valuetext', label(current, true) + ': ' + period.title);
+    }
+
+    function monthAt(x) {
+      var best = 0, bestGap = Infinity;
+      rulers.forEach(function (ruler, y) {
+        var b = ruler.getBoundingClientRect();
+        var gap = x < b.left ? b.left - x : (x > b.right ? x - b.right : 0);
+        if (gap < bestGap) { bestGap = gap; best = y; }
+      });
+      var box = rulers[best].getBoundingClientRect();
+      return best * 12 + clamp(Math.floor((x - box.left) / box.width * 12), 0, 11);
+    }
+
+    Object.keys(EVENTS).forEach(function (key) {
+      var i = Number(key), tick = rulers[Math.floor(i / 12)].children[i % 12];
+      if (tick) tick.classList.add('has-event');
+    });
+
+    /* Pointer: the rulers scrub straight away; a sideways drag that starts on a year block scrubs too. */
+    var drag = null, swallowClick = false;
+    function begin(e) {
+      drag.active = true;
+      years.classList.add('is-scrubbing');
+      try { years.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }
+      show(monthAt(e.clientX));
+    }
+    years.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+      if (e.target.closest('.year__ruler')) { e.preventDefault(); begin(e); }
+    });
+    years.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.active) {
+        var dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+        if (dx > 8 && dx > dy) begin(e); else return;
+      }
+      show(monthAt(e.clientX));
+    });
+    function finish(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (drag.active) {
+        swallowClick = true;
+        window.setTimeout(function () { swallowClick = false; }, 0);
+        years.classList.remove('is-scrubbing');
+      }
+      drag = null;
+    }
+    years.addEventListener('pointerup', finish);
+    years.addEventListener('pointercancel', finish);
+
+    blocks.forEach(function (block, year) {
+      block.addEventListener('click', function () {
+        if (swallowClick) return;
+        var inThisYear = today.inRange && Math.floor(today.index / 12) === year;
+        show(inThisYear ? today.index : year * 12);
+      });
+    });
+    range.addEventListener('input', function () { show(Number(range.value)); });
+    range.addEventListener('focus', function () { scrub.classList.add('has-focus'); });
+    range.addEventListener('blur', function () { scrub.classList.remove('has-focus'); });
+    backBtn.addEventListener('click', function () { show(today.index); });
+
+    show(current);
+    if (!today.inRange) pin.hidden = true;
+    scrub.classList.add('is-live');
+    $('#scrub-hint').hidden = false;
+  })();
+
+  /* ---------- tabs ---------- */
+  function initTabs(list) {
+    var tabs = $$('[role="tab"]', list);
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+    function select(index, focus) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(i, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); select(next, true); }
+      });
+    });
+  }
+  $$('[role="tablist"]').forEach(initTabs);
+
+  /* ---------- code boxes: Tab indents, Enter keeps the indent, Esc lets Tab move on ---------- */
+  function initEditor(area) {
+    var release = false;
+    area.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { release = true; return; }
+      if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (release) { release = false; return; }
+        e.preventDefault();
+        if (!e.shiftKey) insert('    ');
+        return;
+      }
+      release = false;
+      if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.isComposing) {
+        var before = area.value.slice(0, area.selectionStart);
+        var line = before.slice(before.lastIndexOf('\n') + 1);
+        var indent = (line.match(/^[ \t]*/) || [''])[0] + (/:\s*$/.test(line) ? '    ' : '');
+        e.preventDefault();
+        insert('\n' + indent);
+      }
+    });
+    function insert(text) {
+      var start = area.selectionStart, end = area.selectionEnd;
+      area.value = area.value.slice(0, start) + text + area.value.slice(end);
+      area.selectionStart = area.selectionEnd = start + text.length;
+    }
+  }
+  /* Put code in a box, sized to the code and showing its first line. */
+  function setCode(area, code, focus) {
+    area.value = code;
+    area.rows = clamp(code.split('\n').length + 1, 6, 16);
+    if (focus) area.focus({ preventScroll: true });
+    try { area.setSelectionRange(0, 0); } catch (e) { /* not focusable yet */ }
+    area.scrollTop = 0;
+  }
+
+  /* ---------- Python in the browser ----------
+     Programming Tutor runs code in a separate process and stops it after three seconds.
+     Here the same job goes to a worker thread that is stopped the same way. If this browser
+     will not run Python on this page, run() resolves to null and the caller shows a saved run. */
+  var python = (function () {
+    var cfg = DATA.python;
+    var mode = null, starting = null, worker = null, blobUrl = null, mainRunner = null, seq = 0;
+    var waiting = {};
+    var failed = function (text, timedOut) { return { ok: false, tests: [], stdout: '', stderr: text, timedOut: !!timedOut }; };
+
+    function workerSource() {
+      return [
+        'var SYS = ' + JSON.stringify(cfg.sys) + ';',
+        'var ok = true, why = "";',
+        'try { (0, eval)("1"); } catch (e) { ok = false; why = "eval"; }',
+        'if (ok) { try { importScripts(' + JSON.stringify(cfg.url) + '); } catch (e) { ok = false; why = "load"; } }',
+        'if (ok && typeof Sk === "undefined") { ok = false; why = "load"; }',
+        createPyRunner.toString(),
+        'if (ok) {',
+        '  var runner = createPyRunner(Sk, SYS);',
+        '  self.onmessage = function (ev) {',
+        '    var m = ev.data;',
+        '    runner.run(m).then(function (r) { self.postMessage({ id: m.id, result: r }); },',
+        '                       function (e) { self.postMessage({ id: m.id, result: { ok: false, tests: [], stdout: "", stderr: String(e), timedOut: false } }); });',
+        '  };',
+        '}',
+        'self.postMessage({ ready: ok, why: why });'
+      ].join('\n');
+    }
+
+    function spawn() {
+      return new Promise(function (resolve) {
+        var w;
+        try {
+          if (!blobUrl) blobUrl = URL.createObjectURL(new Blob([workerSource()], { type: 'text/javascript' }));
+          w = new Worker(blobUrl);
+        } catch (e) { resolve({ worker: null, why: 'worker' }); return; }
+        var timer = window.setTimeout(function () { w.terminate(); resolve({ worker: null, why: 'load' }); }, 20000);
+        w.onmessage = function (ev) {
+          if (!ev.data || !('ready' in ev.data)) return;
+          window.clearTimeout(timer);
+          if (ev.data.ready) resolve({ worker: w, why: '' });
+          else { w.terminate(); resolve({ worker: null, why: ev.data.why || 'load' }); }
+        };
+        w.onerror = function (ev) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          window.clearTimeout(timer);
+          w.terminate();
+          resolve({ worker: null, why: 'worker' });
+        };
+      });
+    }
+
+    function adopt(w) {
+      worker = w;
+      w.onmessage = function (ev) {
+        var m = ev.data, done = m && waiting[m.id];
+        if (done) { delete waiting[m.id]; done(m.result); }
+      };
+      w.onerror = function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        Object.keys(waiting).forEach(function (id) {
+          var done = waiting[id]; delete waiting[id];
+          done(failed('The Python runtime stopped unexpectedly.'));
+        });
+        w.terminate();
+        if (worker === w) worker = null;
+      };
+    }
+
+    function loadScript(url, ms) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        var timer = window.setTimeout(function () { reject(new Error('timeout')); }, ms);
+        s.src = url; s.async = true;
+        s.onload = function () { window.clearTimeout(timer); resolve(); };
+        s.onerror = function () { window.clearTimeout(timer); reject(new Error('blocked')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function start() {
+      return spawn().then(function (got) {
+        if (got.worker) { adopt(got.worker); mode = 'worker'; return; }
+        if (got.why === 'eval') { mode = 'none'; return; }
+        /* No worker here: fall back to running on the page itself, if the browser allows it. */
+        try { new Function('return 1')(); } catch (e) { mode = 'none'; return; }
+        return loadScript(cfg.url, 20000).then(function () {
+          if (!window.Sk) throw new Error('missing');
+          mainRunner = createPyRunner(window.Sk, cfg.sys);
+          mode = 'main';
+        }).catch(function () { mode = 'none'; });
+      });
+    }
+
+    function run(job) {
+      if (mode === null) { if (!starting) starting = start(); return starting.then(function () { return run(job); }); }
+      if (mode === 'none') return Promise.resolve(null);
+      if (mode === 'main') return mainRunner.run(job).catch(function (e) { return failed(String(e)); });
+      if (!worker) {
+        return spawn().then(function (got) {
+          if (!got.worker) { mode = 'none'; return null; }
+          adopt(got.worker);
+          return run(job);
+        });
+      }
+      return new Promise(function (resolve) {
+        var id = ++seq, w = worker;
+        var kill = window.setTimeout(function () {
+          delete waiting[id];
+          w.terminate();
+          if (worker === w) worker = null;
+          resolve(failed('', true));
+        }, job.limit + 1500);
+        waiting[id] = function (result) { window.clearTimeout(kill); resolve(result); };
+        w.postMessage({ id: id, kind: job.kind, code: job.code, challenge: job.challenge, limit: job.limit });
+      });
+    }
+
+    return {
+      run: run,
+      /* Start loading before the first run, once the reader shows interest. */
+      warm: function () { if (mode === null && !starting) starting = start(); },
+      isReady: function () { return mode === 'worker' || mode === 'main'; }
+    };
+  })();
+
+  var LIMIT_MS = 3000;
+  var pythonBusy = false;
+  var busyButtons = [];
+  function setBusy(on) { pythonBusy = on; busyButtons.forEach(function (b) { b.disabled = on; }); }
+
+  /* While a run is going, the status line counts the seconds. */
+  function ticker(statusEl, text) {
+    var t0 = Date.now();
+    statusEl.textContent = python.isReady() ? text : 'Loading Python…';
+    var id = window.setInterval(function () {
+      if (!python.isReady()) { statusEl.textContent = 'Loading Python…'; t0 = Date.now(); return; }
+      var s = (Date.now() - t0) / 1000;
+      statusEl.textContent = s < 0.4 ? text : text + ' ' + s.toFixed(1) + ' s';
+    }, 100);
+    return function stop() { window.clearInterval(id); };
+  }
+
+  function sameCode(a, b) { return a.replace(/\s+$/, '') === b.replace(/\s+$/, ''); }
+  var RECORDED_NOTE = 'Saved run. This browser will not run Python on this page, so the examples show results recorded earlier.';
+  var NO_PYTHON = 'This browser will not run Python on this page. Load one of the examples to see a saved run.';
+
+  /* ---------- Programming Tutor: achievements (the names and rules in the app's ProgressService) ---------- */
+  var awards = (function () {
+    var root = $('#awards');
+    var won = {}, passedRuns = 0;
+    function grant(code) {
+      if (won[code]) return false;
+      won[code] = true;
+      var item = root && $('[data-award="' + code + '"]', root);
+      if (item) {
+        item.classList.add('is-won');
+        $('.award__state', item).textContent = 'Unlocked: ';
+      }
+      return true;
+    }
+    return {
+      quizSubmitted: function () { grant('first_quiz'); },
+      challengeRan: function (allPassed) {
+        grant('first_challenge');
+        if (allPassed) passedRuns += 1;
+        if (passedRuns >= 5) grant('five_challs');
+      }
+    };
+  })();
+
+  /* ---------- Programming Tutor: challenges ---------- */
+  (function challenges() {
+    var pick = $('#challenge-pick');
+    if (!pick) return;
+    var list = DATA.challenges;
+    var desc = $('#challenge-desc'), area = $('#challenge-code'), statusEl = $('#challenge-status'), out = $('#challenge-out'), note = $('#challenge-note');
+    var runBtn = $('#challenge-run');
+    var drafts = {}, index = 0;
+
+    list.forEach(function (c, i) { pick.appendChild(el('option', { value: String(i), text: c.title })); });
+    initEditor(area);
+    busyButtons.push(runBtn);
+
+    function clearResult() {
+      statusEl.textContent = 'Press Run tests to check this code.';
+      statusEl.removeAttribute('data-state');
+      out.textContent = '';
+      out.hidden = true;
+      note.hidden = true;
+    }
+    function open(i) {
+      drafts[list[index].id] = area.value;
+      index = i;
+      var c = list[i];
+      desc.textContent = c.description;
+      setCode(area, drafts[c.id] !== undefined ? drafts[c.id] : c.starter_code, false);
+      clearResult();
+    }
+    function fill(code) { setCode(area, code, true); clearResult(); }
+
+    function render(res, recorded) {
+      var lines = [];
+      out.textContent = '';
+      statusEl.textContent = res.timedOut ? 'Timed out.' : (res.ok ? 'All tests passed' : 'Some tests failed');
+      statusEl.setAttribute('data-state', res.ok ? 'good' : 'bad');
+      res.tests.forEach(function (t) {
+        lines.push([
+          el('span', { class: t.ok ? 't-pass' : 't-fail', text: t.ok ? '[PASS]' : '[FAIL]' }),
+          document.createTextNode(' ' + t.name + (t.message ? ' - ' + t.message : ''))
+        ]);
+      });
+      if (res.stderr && res.stderr.trim()) lines.push([document.createTextNode((lines.length ? '\n' : '') + '[stderr]\n' + res.stderr.trim())]);
+      if (res.stdout && res.stdout.trim()) lines.push([document.createTextNode((lines.length ? '\n' : '') + '[stdout]\n' + res.stdout.trim())]);
+      if (!lines.length) lines.push([document.createTextNode('(no output)')]);
+      lines.forEach(function (parts, i) {
+        if (i) out.appendChild(document.createTextNode('\n'));
+        parts.forEach(function (part) { out.appendChild(part); });
+      });
+      out.hidden = false;
+      note.textContent = RECORDED_NOTE;
+      note.hidden = !recorded;
+    }
+
+    function recordedFor(c, code) {
+      if (sameCode(code, c.starter_code)) return c.recorded.starter;
+      if (sameCode(code, c.examples.pass)) return c.recorded.pass;
+      if (sameCode(code, c.examples.loop)) return c.recorded.loop;
+      return null;
+    }
+
+    function run() {
+      if (pythonBusy) return;
+      var c = list[index], code = area.value;
+      setBusy(true);
+      out.textContent = ''; out.hidden = true; note.hidden = true;
+      statusEl.removeAttribute('data-state');
+      statusEl.parentNode.setAttribute('aria-busy', 'true');
+      var stop = ticker(statusEl, 'Running tests…');
+      python.run({ kind: 'challenge', code: code, challenge: { function_name: c.function_name, tests: c.tests }, limit: LIMIT_MS }).then(function (res) {
+        stop(); setBusy(false);
+        statusEl.parentNode.removeAttribute('aria-busy');
+        var recorded = false;
+        if (res === null) { res = recordedFor(c, code); recorded = true; }
+        if (res === null) {
+          statusEl.textContent = NO_PYTHON;
+          statusEl.setAttribute('data-state', 'bad');
+          return;
+        }
+        render(res, recorded);
+        if (res.tests.length) awards.challengeRan(res.ok);
+      });
+    }
+
+    pick.addEventListener('change', function () { open(Number(pick.value)); });
+    var panel = $('#tutor-panel-challenges');
+    ['pointerenter', 'focusin'].forEach(function (type) { panel.addEventListener(type, python.warm); });
+    runBtn.addEventListener('click', run);
+    $('#challenge-pass').addEventListener('click', function () { fill(list[index].examples.pass); });
+    $('#challenge-loop').addEventListener('click', function () { fill(list[index].examples.loop); });
+    $('#challenge-reset').addEventListener('click', function () { fill(list[index].starter_code); });
+    area.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+
+    setCode(area, list[0].starter_code, false);
+    desc.textContent = list[0].description;
+    clearResult();
+  })();
+
+  /* ---------- Programming Tutor: playground ---------- */
+  (function playground() {
+    var area = $('#play-code');
+    if (!area) return;
+    var statusEl = $('#play-status'), out = $('#play-out'), note = $('#play-note'), runBtn = $('#play-run'), lessonPick = $('#play-lesson');
+    var examples = DATA.playground.examples;
+    var byId = {};
+    examples.forEach(function (ex) { byId[ex.id] = ex; });
+    initEditor(area);
+    busyButtons.push(runBtn);
+
+    function clearResult() {
+      statusEl.textContent = 'Press Run to see the output.';
+      statusEl.removeAttribute('data-state');
+      out.textContent = '';
+      out.hidden = true; note.hidden = true;
+    }
+    function fill(code, focus) { setCode(area, code, focus); clearResult(); }
+
+    function render(res, recorded) {
+      var text = [];
+      statusEl.textContent = res.ok ? 'OK' : (res.timedOut ? 'Error (stopped at the three-second limit)' : 'Error');
+      statusEl.setAttribute('data-state', res.ok ? 'good' : 'bad');
+      if (res.stderr && res.stderr.trim()) text.push('[stderr]\n' + res.stderr.trim());
+      if (res.stdout && res.stdout.trim()) text.push('[stdout]\n' + res.stdout.trim());
+      if (!text.length) text.push('(no output)');
+      out.textContent = text.join('\n\n');
+      out.hidden = false;
+      note.textContent = RECORDED_NOTE;
+      note.hidden = !recorded;
+    }
+
+    function run() {
+      if (pythonBusy) return;
+      var code = area.value;
+      setBusy(true);
+      out.textContent = ''; out.hidden = true; note.hidden = true;
+      statusEl.removeAttribute('data-state');
+      statusEl.parentNode.setAttribute('aria-busy', 'true');
+      var stop = ticker(statusEl, 'Running…');
+      python.run({ kind: 'arbitrary', code: code, limit: LIMIT_MS }).then(function (res) {
+        stop(); setBusy(false);
+        statusEl.parentNode.removeAttribute('aria-busy');
+        var recorded = false;
+        if (res === null) {
+          recorded = true;
+          examples.forEach(function (ex) { if (res === null && sameCode(code, ex.code)) res = ex.recorded; });
+        }
+        if (res === null) {
+          statusEl.textContent = NO_PYTHON;
+          statusEl.setAttribute('data-state', 'bad');
+          return;
+        }
+        render(res, recorded);
+      });
+    }
+
+    runBtn.addEventListener('click', run);
+    $('#play-hello').addEventListener('click', function () { lessonPick.value = ''; fill(byId.hello.code, true); });
+    /* The two "Try" buttons load their example and run it straight away. */
+    ['import', 'loop'].forEach(function (id) {
+      document.getElementById('play-' + id).addEventListener('click', function () {
+        if (pythonBusy) return;
+        lessonPick.value = '';
+        fill(byId[id].code, false);
+        run();
+      });
+    });
+    var panel = $('#tutor-panel-playground');
+    ['pointerenter', 'focusin'].forEach(function (type) { panel.addEventListener(type, python.warm); });
+    DATA.lessons.forEach(function (lesson, i) {
+      lessonPick.appendChild(el('option', { value: 'lesson-' + i, text: lesson.title }));
+    });
+    lessonPick.addEventListener('change', function () {
+      if (byId[lessonPick.value]) fill(byId[lessonPick.value].code, false);
+    });
+    area.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+    fill(byId.hello.code, false);
+  })();
+
+  /* ---------- Programming Tutor: quizzes (graded like the app's QuizService) ---------- */
+  (function quizzes() {
+    var chips = $('#quiz-pick'), form = $('#quiz-form');
+    if (!chips || !form) return;
+    var body = $('#quiz-body'), scoreEl = $('#quiz-score'), submit = $('#quiz-submit'), again = $('#quiz-again');
+    var list = DATA.quizzes, index = 0;
+
+    list.forEach(function (quiz, i) {
+      var chip = el('button', { type: 'button', class: 'chip', 'aria-pressed': i === 0 ? 'true' : 'false', text: quiz.title });
+      chip.addEventListener('click', function () { open(i); });
+      chips.appendChild(chip);
+    });
+
+    function open(i) {
+      index = i;
+      $$('.chip', chips).forEach(function (chip, k) { chip.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      body.textContent = '';
+      list[i].questions.forEach(function (q, n) {
+        var legend = el('legend');
+        legend.appendChild(document.createTextNode('Q' + (n + 1) + '. '));
+        legend.appendChild(withCode(q.prompt));
+        var set = el('fieldset', { class: 'quiz__q' }, [legend]);
+        q.options.forEach(function (option, k) {
+          var id = 'quiz-' + i + '-' + q.id + '-' + k;
+          set.appendChild(el('label', { class: 'quiz__opt', for: id }, [
+            el('input', { type: 'radio', name: 'quiz-' + i + '-' + q.id, id: id, value: String(k) }),
+            el('span', { class: 'quiz__text', text: option })
+          ]));
+        });
+        set.appendChild(el('p', { class: 'quiz__verdict', hidden: true }));
+        body.appendChild(set);
+      });
+      scoreEl.hidden = true;
+      submit.hidden = false;
+      again.hidden = true;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var quiz = list[index], correct = 0;
+      $$('.quiz__q', body).forEach(function (set, n) {
+        var q = quiz.questions[n];
+        var chosen = $('input:checked', set);
+        var answer = chosen ? Number(chosen.value) : -1;          /* the app treats no answer as -1 */
+        var ok = answer === q.correct_index;
+        if (ok) correct += 1;
+        $$('input', set).forEach(function (input) { input.disabled = true; });
+        $$('.quiz__opt', set).forEach(function (opt, k) {
+          var mark = k === answer ? (ok ? 'Your answer, correct' : 'Your answer') : (k === q.correct_index ? 'Correct answer' : '');
+          if (k === q.correct_index) opt.classList.add('is-answer');
+          if (mark) opt.appendChild(el('span', { class: 'quiz__mark', text: mark }));
+        });
+        var verdict = $('.quiz__verdict', set);
+        verdict.textContent = '';
+        verdict.appendChild(el('strong', { class: ok ? 't-pass' : 't-fail', text: ok ? 'Correct. ' : 'Incorrect. ' }));
+        verdict.appendChild(withCode(q.explanation));
+        verdict.hidden = false;
+      });
+      scoreEl.textContent = 'Score: ' + correct + '/' + quiz.questions.length;
+      scoreEl.hidden = false;
+      submit.hidden = true;
+      again.hidden = false;
+      awards.quizSubmitted();
+      again.focus({ preventScroll: true });
+    });
+    again.addEventListener('click', function () { open(index); });
+    open(0);
+  })();
+
+  /* ---------- Programming Tutor: flashcards on the app's Leitner schedule ---------- */
+  (function flashcards() {
+    var root = $('#deck');
+    if (!root) return;
+    var GAP = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 };       /* days until a card in each box comes back */
+    var dayEl = $('#deck-day'), faceEl = $('#deck-face'), boxesEl = $('#deck-boxes');
+    var showBtn = $('#deck-show'), knewBtn = $('#deck-knew'), forgotBtn = $('#deck-forgot'), nextDayBtn = $('#deck-next-day');
+    var form = $('#deck-form'), frontIn = $('#deck-front'), backIn = $('#deck-back'), errorEl = $('#deck-error');
+    var day = 1, nextId = 1, cards = [], revealed = false, moved = null;
+
+    DATA.cards.forEach(function (c) { add(c.front, c.back); });
+
+    function add(front, back) { cards.push({ id: nextId++, front: front, back: back, box: 1, due: day }); }
+    function dueCards() {
+      return cards.filter(function (c) { return c.due <= day; }).sort(function (a, b) { return a.due - b.due || a.id - b.id; });
+    }
+    function when(card) {
+      var n = card.due - day;
+      return n <= 0 ? 'due today' : (n === 1 ? 'back tomorrow' : 'back in ' + n + ' days');
+    }
+
+    function draw() {
+      var due = dueCards(), card = due[0];
+      dayEl.textContent = 'Day ' + day;
+      faceEl.textContent = '';
+      if (card) {
+        faceEl.appendChild(el('p', { class: 'flash__side', text: 'Front' }));
+        faceEl.appendChild(el('p', { class: 'flash__text', text: card.front }));
+        if (revealed) {
+          faceEl.appendChild(el('p', { class: 'flash__side', text: 'Back' }));
+          faceEl.appendChild(el('p', { class: 'flash__text', text: card.back }));
+        }
+        faceEl.appendChild(el('p', { class: 'flash__meta', text: 'Box ' + card.box + '. ' + due.length + (due.length === 1 ? ' card' : ' cards') + ' due today.' }));
+      } else {
+        faceEl.appendChild(el('p', { class: 'flash__text', text: 'No cards due today.' }));
+        faceEl.appendChild(el('p', { class: 'flash__meta', text: 'Go to the next day, or add a card below.' }));
+      }
+      showBtn.hidden = !card || revealed;
+      knewBtn.hidden = forgotBtn.hidden = !card || !revealed;
+
+      boxesEl.textContent = '';
+      [1, 2, 3, 4, 5].forEach(function (b) {
+        var inBox = cards.filter(function (c) { return c.box === b; });
+        var list = el('ul', { class: 'box__cards' });
+        inBox.forEach(function (c) {
+          list.appendChild(el('li', { class: 'box__card' + (moved === c.id ? ' is-moved' : '') }, [
+            el('span', { class: 'box__front', text: c.front }),
+            el('span', { class: 'box__when', text: when(c) })
+          ]));
+        });
+        boxesEl.appendChild(el('li', { class: 'box' }, [
+          el('div', { class: 'box__head' }, [
+            el('p', { class: 'box__name', text: 'Box ' + b }),
+            el('p', { class: 'box__gap', text: 'Back after ' + GAP[b] + (GAP[b] === 1 ? ' day' : ' days') })
+          ]),
+          inBox.length ? list : el('p', { class: 'box__empty', text: 'Empty' })
+        ]));
+      });
+    }
+
+    function grade(correct) {
+      var card = dueCards()[0];
+      if (!card) return;
+      card.box = correct ? Math.min(5, card.box + 1) : 1;
+      card.due = day + GAP[card.box];
+      moved = card.id;
+      revealed = false;
+      draw();
+      (showBtn.hidden ? nextDayBtn : showBtn).focus({ preventScroll: true });
+    }
+
+    showBtn.addEventListener('click', function () { revealed = true; draw(); knewBtn.focus({ preventScroll: true }); });
+    knewBtn.addEventListener('click', function () { grade(true); });
+    forgotBtn.addEventListener('click', function () { grade(false); });
+    nextDayBtn.addEventListener('click', function () { day += 1; revealed = false; moved = null; draw(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var front = frontIn.value.trim(), back = backIn.value.trim();
+      if (!front || !back) { errorEl.textContent = 'Both sides are needed.'; errorEl.hidden = false; return; }
+      errorEl.hidden = true;
+      add(front, back);
+      moved = nextId - 1;
+      frontIn.value = ''; backIn.value = '';
+      draw();
+    });
+    draw();
+  })();
+
+  /* ---------- Python App API: work out the reply the way backend.py does ---------- */
+  (function apiLab() {
+    var form = $('#api-form');
+    if (!form) return;
+    var input = $('#api-name'), button = $('#api-send'), wire = $('#api-wire'), panel = form.parentNode;
+    var requestEl = $('#api-request'), responseEl = $('#api-response'), messageEl = $('#api-message'), lengthEl = $('#api-length');
+    var timers = [];
+
+    /* frontend.py: requests.get(f"{BACKEND_URL}/api/data", params={"name": name}).
+       requests encodes the query the way Python's urlencode does: a space becomes "+",
+       and everything except letters, digits and _ . - ~ is percent-encoded. */
+    function requestTarget(name) {
+      var encoded;
+      try {
+        encoded = encodeURIComponent(name).replace(/[!'()*]/g, function (ch) {
+          return '%' + ch.charCodeAt(0).toString(16).toUpperCase();
+        }).replace(/%20/g, '+');
+      } catch (e) { encoded = ''; }
+      return '/api/data?name=' + encoded;
+    }
+    /* backend.py: request.args.get('name', 'Stranger'), then a message and len(). The page sends
+       the name every time, so the server always sees exactly what was typed. */
+    function reply(name) {
+      var body = { data_length: Array.from(name).length, message: 'Server processed: ' + name, status: 'success' };
+      var json = JSON.stringify(body, null, 2).replace(/[\u007f-\uffff]/g, function (ch) {
+        return '\\u' + ('0000' + ch.charCodeAt(0).toString(16)).slice(-4);
+      });
+      return { target: requestTarget(name), body: body, json: json };
+    }
+    function showRequest(r) { requestEl.textContent = 'GET ' + r.target; }
+    function showResponse(r) {
+      responseEl.textContent = r.json;
+      messageEl.textContent = r.body.message;
+      lengthEl.textContent = 'The backend calculated your name length as: ' + r.body.data_length;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = reply(input.value);
+      timers.forEach(window.clearTimeout); timers = [];
+      if (reduceMotion) { showRequest(r); showResponse(r); return; }
+      button.disabled = true;
+      panel.classList.add('is-waiting');
+      wire.classList.remove('is-sending', 'is-replying');
+      void wire.offsetWidth;                      /* restart the animation */
+      wire.classList.add('is-sending');
+      showRequest(r);
+      timers.push(window.setTimeout(function () { wire.classList.remove('is-sending'); wire.classList.add('is-replying'); }, 380));
+      timers.push(window.setTimeout(function () {
+        wire.classList.remove('is-replying');
+        panel.classList.remove('is-waiting');
+        showResponse(r);
+        button.disabled = false;
+      }, 760));
+    });
+
+    var first = reply(input.value);
+    showRequest(first); showResponse(first);
+  })();
+
+  /* ---------- Quiz Game: the terminal game, played in the page ---------- */
+  (function quizGame() {
+    var out = $('#term-out'), form = $('#term-form');
+    if (!out || !form) return;
+    var promptEl = $('#term-prompt'), input = $('#term-input'), cats = $('#term-cats'), restart = $('#term-restart');
+    var QUIZ = DATA.quizGame;                 /* quiz_data from quiz_game.py */
+    var KEY = 'wa-quiz-game-leaderboard';     /* stands in for leaderboard.json */
+    var memoryBoard = null;
+    var state, questions, position, score, totalTime, asked;
+
+    function loadBoard() {
+      if (memoryBoard) return memoryBoard;
+      var board = Object.create(null);          /* no inherited keys, so any name can be a player */
+      try {
+        var saved = JSON.parse(store.get(KEY) || '{}');
+        Object.keys(saved || {}).forEach(function (player) {
+          var entry = saved[player];
+          if (entry && typeof entry.score === 'number' && typeof entry.time === 'number') board[player] = { score: entry.score, time: entry.time };
+        });
+      } catch (e) { /* start with an empty board */ }
+      memoryBoard = board;
+      return board;
+    }
+    function saveBoard(board) { memoryBoard = board; store.set(KEY, JSON.stringify(board)); }
+
+    function print(text, cls) {
+      out.appendChild(el('div', { class: 'term__line' + (cls ? ' ' + cls : ''), text: text === '' ? ' ' : text }));
+      out.scrollTop = out.scrollHeight;
+    }
+    function ask(text) { promptEl.textContent = text; }
+    /* Python's str.title(): a capital after anything that is not a letter, lower case elsewhere. */
+    function title(s) {
+      var result = '', startOfWord = true;
+      Array.from(s).forEach(function (ch) {
+        var isLetter = ch.toLowerCase() !== ch.toUpperCase();
+        result += isLetter ? (startOfWord ? ch.toUpperCase() : ch.toLowerCase()) : ch;
+        startOfWord = !isLetter;
+      });
+      return result;
+    }
+    function shuffle(list) {
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = list[i];
+        list[i] = list[j]; list[j] = t;
+      }
+      return list;
+    }
+    function setChips(on) { $$('.chip', cats).forEach(function (chip) { chip.disabled = !on; }); }
+
+    function begin() {
+      out.textContent = '';
+      print('Welcome to the Quiz Game!');
+      print('Categories: ' + Object.keys(QUIZ).join(', '));
+      state = 'category';
+      ask('Choose a category: ');
+      setChips(true);
+      input.value = '';
+    }
+    function nextQuestion() {
+      var q = questions[position];
+      state = 'question';
+      ask(q.question + ': ');
+      asked = window.performance.now();
+    }
+    function finish(message) {
+      state = 'done';
+      ask(message);
+      setChips(false);
+    }
+
+    function enter(text) {
+      print(promptEl.textContent + text, 'term__line--typed');
+      if (state === 'category') {
+        var category = title(text.trim());
+        setChips(false);
+        if (!Object.prototype.hasOwnProperty.call(QUIZ, category)) {
+          print('Invalid category. Exiting.');
+          finish('Press Enter to play again: ');
+          return;
+        }
+        questions = shuffle(QUIZ[category].slice());
+        position = 0; score = 0; totalTime = 0;
+        nextQuestion();
+      } else if (state === 'question') {
+        var elapsed = (window.performance.now() - asked) / 1000;
+        var q = questions[position];
+        if (text.trim().toLowerCase() === q.answer) { print('Correct! You took ' + elapsed.toFixed(2) + ' seconds.'); score += 1; }
+        else print("Wrong! The correct answer was '" + q.answer + "'.");
+        totalTime += elapsed;
+        position += 1;
+        if (position < questions.length) { nextQuestion(); return; }
+        print('');
+        print('Quiz Complete! Your score: ' + score + '/' + questions.length);
+        print('Total time: ' + totalTime.toFixed(2) + ' seconds.');
+        state = 'name';
+        ask('Enter your name for the leaderboard: ');
+      } else if (state === 'name') {
+        var player = text.trim();
+        var board = loadBoard(), previous = board[player];
+        if (!previous || score > previous.score || (score === previous.score && totalTime < previous.time)) {
+          board[player] = { score: score, time: totalTime };
+        }
+        saveBoard(board);
+        print('');
+        print('Leaderboard:');
+        Object.keys(board).forEach(function (player) {
+          print(player + ' - Score: ' + board[player].score + ', Time: ' + Number(board[player].time).toFixed(2) + ' seconds');
+        });
+        finish('Press Enter to play again: ');
+      } else {
+        begin();
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value;
+      input.value = '';
+      enter(text);
+    });
+    Object.keys(QUIZ).forEach(function (category) {
+      var chip = el('button', { type: 'button', class: 'chip', text: category });
+      chip.addEventListener('click', function () { if (state === 'category') { enter(category); input.focus({ preventScroll: true }); } });
+      cats.appendChild(chip);
+    });
+    restart.addEventListener('click', function () { begin(); input.focus({ preventScroll: true }); });
+    $('#term').addEventListener('click', function (e) { if (e.target === out || e.target.parentNode === out) input.focus({ preventScroll: true }); });
+    begin();
+  })();
+
+  /* ---------- links from one part of the page into a demo ---------- */
+  $$('[data-open-tab]').forEach(function (button) {
+    var tab = document.getElementById(button.getAttribute('data-open-tab'));
+    if (!tab) return;
+    button.addEventListener('click', function () {
+      tab.click();
+      var target = document.querySelector(button.getAttribute('data-target'));
+      (target || tab).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (target) target.focus({ preventScroll: true });
+    });
+    button.hidden = false;
+  });
+
+  /* ---------- contact: the time where Walter is, and the copy button ---------- */
+  (function clock() {
+    var target = $('#uk-time'), diffEl = $('#uk-diff'), row = $('#uk-time-row');
+    if (!target || !row || !window.Intl) return;
+    var clockFormat, partsFormat;
+    try {
+      clockFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+      partsFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+    } catch (e) { return; }
+
+    /* How far London's clock is from the reader's own, in minutes. */
+    function gap(now) {
+      var p = {};
+      partsFormat.formatToParts(now).forEach(function (part) { p[part.type] = Number(part.value); });
+      var london = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+      var here = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes());
+      return Math.round((london - here) / 60000);
+    }
+    function tick() {
+      var now = new Date();
+      target.textContent = clockFormat.format(now);
+      var minutes = 0;
+      try { minutes = gap(now); } catch (e) { diffEl.textContent = ''; return; }
+      if (isNaN(minutes)) { diffEl.textContent = ''; return; }
+      var hours = Math.abs(minutes) / 60;
+      var amount = (Math.round(hours * 100) / 100) + (hours === 1 ? ' hour' : ' hours');
+      diffEl.textContent = minutes === 0 ? ', the same as your clock' : ', ' + amount + (minutes > 0 ? ' ahead of you' : ' behind you');
+    }
+    tick();
+    window.setInterval(tick, 15000);
+    row.hidden = false;
+  })();
+
+  (function copyEmail() {
+    var button = $('#copy-email'), address = $('#email-address'), status = $('#copy-status');
+    if (!button || !address) return;
+    var timer;
+    function say(labelText, message) {
+      button.textContent = labelText;
+      if (status) status.textContent = message;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        button.textContent = 'Copy email';
+        if (status) status.textContent = '';
+      }, 2500);
+    }
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(address);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      say('Address selected', 'Copying was blocked. The address is selected, so you can copy it yourself.');
+    }
+    button.addEventListener('click', function () {
+      var text = address.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say('Email copied', 'Email address copied.'); }, select);
+      } else {
+        select();
+      }
+    });
+  })();
+
+  /* The demos stay hidden until this script has set them up. */
+  $$('.lab').forEach(function (lab) { lab.hidden = false; });
+})();
+</script>
+
+</body></html>
